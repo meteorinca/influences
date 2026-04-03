@@ -7,42 +7,69 @@
   <title>Hattie's Visible Learning — Effect Size Explorer</title>
   <meta name="description" content="Explore 250+ educational influences ranked by effect size from John Hattie's Visible Learning research. Filter by category, click any influence to see its impact.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='35%' cy='30%'><stop offset='0%' stop-color='%23ff8080'/><stop offset='50%' stop-color='%23cc0000' stop-opacity='0.9'/><stop offset='100%' stop-color='%23880000' stop-opacity='0.7'/></radialGradient></defs><circle cx='50' cy='50' r='46' fill='url(%23g)' opacity='0.85'/><circle cx='36' cy='34' r='12' fill='white' opacity='0.3'/></svg>">
 
   <style>
+    /* ── Light mode (default) ─────────────── */
     :root {
-      --high:     #22c55e;
-      --high-dim: rgba(34,197,94,0.15);
-      --low:      #ef4444;
-      --low-dim:  rgba(239,68,68,0.15);
-      --hinge:    0.4;
-      --bg:       #0f1117;
-      --surface:  #1a1d27;
-      --surface2: #22263a;
-      --border:   rgba(255,255,255,0.07);
-      --text:     #e2e8f0;
-      --muted:    #64748b;
-      --accent:   #6366f1;
-      --accent2:  #8b5cf6;
+      --high:       #16a34a;
+      --high-dim:   rgba(22,163,74,0.12);
+      --low:        #dc2626;
+      --low-dim:    rgba(220,38,38,0.12);
+      --hinge:      0.4;
+      --bg:         #f7f4ef;
+      --surface:    #ffffff;
+      --surface2:   #ede9e1;
+      --border:     rgba(0,0,0,0.08);
+      --text:       #1c1917;
+      --muted:      #78716c;
+      --accent:     #4f46e5;
+      --accent2:    #7c3aed;
+      --header-bg1: #ffffff;
+      --header-bg2: #f0ecf8;
+      --shadow:     0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    /* ── Dark mode override ──────────────── */
+    html.dark {
+      --bg:         #0f1117;
+      --surface:    #1a1d27;
+      --surface2:   #22263a;
+      --border:     rgba(255,255,255,0.07);
+      --text:       #e2e8f0;
+      --muted:      #64748b;
+      --accent:     #6366f1;
+      --accent2:    #8b5cf6;
+      --high:       #22c55e;
+      --high-dim:   rgba(34,197,94,0.15);
+      --low:        #ef4444;
+      --low-dim:    rgba(239,68,68,0.15);
+      --header-bg1: #1a1d27;
+      --header-bg2: #12151f;
+      --shadow:     0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.2);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
     }
 
     /* ── HEADER ─────────────────────────────── */
     header {
-      background: linear-gradient(135deg, #1a1d27 0%, #12151f 100%);
+      background: linear-gradient(135deg, var(--header-bg1) 0%, var(--header-bg2) 100%);
       border-bottom: 1px solid var(--border);
       padding: 28px 32px 24px;
+      box-shadow: var(--shadow);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
     .header-inner {
       max-width: 1500px;
@@ -56,20 +83,23 @@
       flex-wrap: wrap;
     }
     header h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, #a5b4fc, #818cf8, #c4b5fd);
+      font-size: 1.85rem;
+      font-weight: 900;
+      font-family: 'Fraunces', Georgia, serif;
+      font-optical-sizing: auto;
+      background: linear-gradient(120deg, var(--accent) 0%, var(--accent2) 60%, #c026d3 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      line-height: 1.2;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
     }
     header p.subtitle {
-      margin-top: 6px;
+      margin-top: 8px;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       max-width: 560px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     /* how-to pill */
@@ -119,19 +149,21 @@
       padding: 6px 14px;
       border-radius: 20px;
       border: 1px solid var(--border);
-      background: transparent;
+      background: var(--surface);
       color: var(--muted);
       font-size: 0.78rem;
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       cursor: pointer;
       transition: all 0.18s;
+      box-shadow: var(--shadow);
     }
-    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); background: var(--surface2); }
     .filter-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
       font-weight: 600;
+      box-shadow: 0 2px 8px rgba(79,70,229,0.3);
     }
 
     /* subcategory dropdown */
@@ -142,13 +174,14 @@
       background: var(--surface);
       color: var(--muted);
       font-size: 0.78rem;
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       cursor: pointer;
       outline: none;
       display: none;
+      transition: background 0.3s, border-color 0.3s;
     }
     .sub-select.visible { display: inline-block; }
-    .sub-select option { background: #1a1d27; }
+    .sub-select option { background: var(--surface); color: var(--text); }
 
     /* search */
     .search-wrap {
@@ -169,12 +202,45 @@
       background: var(--surface);
       color: var(--text);
       font-size: 0.78rem;
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       width: 200px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.3s;
+      box-shadow: var(--shadow);
     }
     #searchBox:focus { border-color: var(--accent); }
+    #searchBox::placeholder { color: var(--muted); }
+
+    /* ── THEME TOGGLE ────────────────────── */
+    .theme-toggle {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 200;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      transition: background 0.25s, border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .theme-toggle:hover {
+      transform: scale(1.1) rotate(12deg);
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(79,70,229,0.2);
+    }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    html.dark .theme-toggle .icon-sun { display: block; }
+    html.dark .theme-toggle .icon-moon { display: none; }
 
     /* ── LAYOUT ──────────────────────────────*/
     .layout {
@@ -192,6 +258,8 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
     .card-header {
       padding: 16px 20px;
@@ -238,6 +306,8 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 22px;
+      box-shadow: var(--shadow);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
 
     .panel-label {
@@ -338,6 +408,8 @@
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.7;
+      box-shadow: var(--shadow);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
     .info-card h3 {
       font-size: 0.75rem;
@@ -366,6 +438,12 @@
 </head>
 
 <body>
+
+  <!-- Theme toggle button -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <span class="icon-moon">🌙</span>
+    <span class="icon-sun">☀️</span>
+  </button>
 
   <header>
     <div class="header-inner">
@@ -484,5 +562,16 @@
   </div>
 
   <script src="app.js"></script>
+  <script>
+    // ── Theme toggle ──────────────────────────
+    const toggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
 </body>
 </html>

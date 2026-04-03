@@ -8,6 +8,27 @@ let activeSubCat = 'All';
 let searchQuery = '';
 let selectedItem = null;
 
+// ── Theme helpers ───────────────────────────────────────────────────────────
+function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+function isDark() {
+    return document.documentElement.classList.contains('dark');
+}
+function chartTheme() {
+    const dark = isDark();
+    return {
+        tooltipBg:     dark ? '#1a1d27' : '#ffffff',
+        tooltipBorder: dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+        tooltipText:   dark ? '#e2e8f0' : '#1c1917',
+        tickMuted:     dark ? '#64748b' : '#78716c',
+        tickText:      dark ? '#94a3b8' : '#44403c',
+        gridZero:      dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.10)',
+        gridLine:      dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)',
+        hinge:                'rgba(99,102,241,0.45)',
+    };
+}
+
 // ── Boot ───────────────────────────────────────────────────────────────────
 async function init() {
     const res = await fetch('influences.json');
@@ -124,24 +145,26 @@ function renderScatter() {
             scales: {
                 y: { display: false },
                 x: {
-                    title: { display: true, text: 'Effect Size (d)', color: '#64748b', font: { size: 11 } },
+                    title: { display: true, text: 'Effect Size (d)', color: chartTheme().tickMuted, font: { size: 11 } },
                     grid: {
                         color: ctx => {
                             const v = ctx.tick?.value;
-                            if (v === 0.4) return 'rgba(99,102,241,0.5)';
-                            if (v === 0)   return 'rgba(255,255,255,0.08)';
-                            return 'rgba(255,255,255,0.04)';
+                            const t = chartTheme();
+                            if (v === 0.4) return t.hinge;
+                            if (v === 0)   return t.gridZero;
+                            return t.gridLine;
                         }
                     },
-                    ticks: { color: '#64748b', font: { size: 11 } },
+                    ticks: { color: chartTheme().tickMuted, font: { size: 11 } },
                     border: { color: 'transparent' }
                 }
             },
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#1a1d27',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: chartTheme().tooltipBg,
+                    borderColor: chartTheme().tooltipBorder,
+                    bodyColor: chartTheme().tooltipText,
                     borderWidth: 1,
                     callbacks: {
                         label: ctx => {
@@ -193,20 +216,21 @@ function renderBar() {
                     ticks: {
                         autoSkip: false,
                         font: { size: 11 },
-                        color: '#94a3b8',
+                        color: chartTheme().tickText,
                         padding: 4
                     },
                     grid: { display: false },
                     border: { color: 'transparent' }
                 },
                 x: {
-                    ticks: { color: '#64748b', font: { size: 10 } },
+                    ticks: { color: chartTheme().tickMuted, font: { size: 10 } },
                     grid: {
                         color: ctx => {
                             const v = ctx.tick?.value;
-                            if (v === 0.4) return 'rgba(99,102,241,0.4)';
-                            if (v === 0)   return 'rgba(255,255,255,0.08)';
-                            return 'rgba(255,255,255,0.04)';
+                            const t = chartTheme();
+                            if (v === 0.4) return t.hinge;
+                            if (v === 0)   return t.gridZero;
+                            return t.gridLine;
                         }
                     },
                     border: { color: 'transparent' }
@@ -215,8 +239,9 @@ function renderBar() {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#1a1d27',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: chartTheme().tooltipBg,
+                    borderColor: chartTheme().tooltipBorder,
+                    bodyColor: chartTheme().tooltipText,
                     borderWidth: 1,
                     callbacks: {
                         label: ctx => {
@@ -294,3 +319,11 @@ function escapeHtml(str) {
 
 // ── Go ─────────────────────────────────────────────────────────────────────
 init();
+
+// Re-render charts when theme changes so colors update immediately
+document.addEventListener('click', e => {
+    if (e.target.closest('#themeToggle')) {
+        // Wait one frame for CSS variables to update
+        requestAnimationFrame(() => renderCharts());
+    }
+});
