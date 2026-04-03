@@ -2,120 +2,487 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hattie's Visible Learning Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        :root {
-            --hinge: #e74c3c;
-            --high: #27ae60;
-            --mid: #f1c40f;
-            --bg: #f8f9fa;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hattie's Visible Learning — Effect Size Explorer</title>
+  <meta name="description" content="Explore 250+ educational influences ranked by effect size from John Hattie's Visible Learning research. Filter by category, click any influence to see its impact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            margin: 0;
-            padding: 20px;
-            color: #2c3e50;
-        }
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='35%' cy='30%'><stop offset='0%' stop-color='%23ff8080'/><stop offset='50%' stop-color='%23cc0000' stop-opacity='0.9'/><stop offset='100%' stop-color='%23880000' stop-opacity='0.7'/></radialGradient></defs><circle cx='50' cy='50' r='46' fill='url(%23g)' opacity='0.85'/><circle cx='36' cy='34' r='12' fill='white' opacity='0.3'/></svg>">
 
-        .dashboard {
-            display: grid;
-            grid-template-columns: 1fr 350px;
-            gap: 20px;
-            max-width: 1400px;
-            margin: auto;
-        }
+  <style>
+    :root {
+      --high:     #22c55e;
+      --high-dim: rgba(34,197,94,0.15);
+      --low:      #ef4444;
+      --low-dim:  rgba(239,68,68,0.15);
+      --hinge:    0.4;
+      --bg:       #0f1117;
+      --surface:  #1a1d27;
+      --surface2: #22263a;
+      --border:   rgba(255,255,255,0.07);
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --accent:   #6366f1;
+      --accent2:  #8b5cf6;
+    }
 
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-        }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        h2 {
-            margin-top: 0;
-            font-size: 1.2rem;
-            border-bottom: 2px solid var(--bg);
-            padding-bottom: 10px;
-        }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
 
-        #impact-stats {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            height: 100%;
-        }
+    /* ── HEADER ─────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #1a1d27 0%, #12151f 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 32px 24px;
+    }
+    .header-inner {
+      max-width: 1500px;
+      margin: auto;
+    }
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #a5b4fc, #818cf8, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+    header p.subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      max-width: 560px;
+      line-height: 1.55;
+    }
 
-        .stat-number {
-            font-size: 3rem;
-            font-weight: bold;
-            color: var(--high);
-            margin: 10px 0;
-        }
+    /* how-to pill */
+    .howto {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 320px;
+      line-height: 1.6;
+    }
+    .howto strong { color: var(--text); }
+    .howto ul { padding-left: 14px; margin-top: 4px; }
 
-        .stat-label {
-            font-size: 0.9rem;
-            color: #7f8c8d;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+    /* zone legend */
+    .zone-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .zone-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .zone-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
 
-        .chart-container {
-            height: 400px;
-            position: relative;
-        }
+    /* filter bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .filter-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
 
-        .legend {
-            display: flex;
-            justify-content: space-around;
-            font-size: 0.8rem;
-            margin-top: 10px;
-        }
+    /* subcategory dropdown */
+    .sub-select {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      outline: none;
+      display: none;
+    }
+    .sub-select.visible { display: inline-block; }
+    .sub-select option { background: #1a1d27; }
 
-        .legend span::before {
-            content: '●';
-            margin-right: 5px;
-        }
-    </style>
+    /* search */
+    .search-wrap {
+      margin-left: auto;
+      position: relative;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 10px; top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    #searchBox {
+      padding: 6px 12px 6px 32px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-family: 'Inter', sans-serif;
+      width: 200px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #searchBox:focus { border-color: var(--accent); }
+
+    /* ── LAYOUT ──────────────────────────────*/
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      max-width: 1500px;
+      margin: 24px auto;
+      padding: 0 24px 40px;
+    }
+
+    /* ── CARDS ──────────────────────────────*/
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* scatter */
+    .scatter-wrap {
+      padding: 16px 20px;
+      height: 240px;
+      position: relative;
+    }
+
+    /* bar list */
+    #barScroll {
+      height: calc(100vh - 520px);
+      min-height: 300px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    #barScroll::-webkit-scrollbar { width: 6px; }
+    #barScroll::-webkit-scrollbar-track { background: transparent; }
+    #barScroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    canvas { display: block; width: 100% !important; }
+
+    /* count badge */
+    #countBadge {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 16px 20px 8px;
+    }
+
+    /* ── SIDE PANEL ──────────────────────── */
+    .side-col { display: flex; flex-direction: column; gap: 16px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .panel-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .panel-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      min-height: 2.5em;
+    }
+    .panel-category {
+      font-size: 0.73rem;
+      color: var(--accent);
+      margin-top: 4px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .score-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .score-big {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      transition: color 0.3s;
+    }
+    .score-label { font-size: 0.8rem; color: var(--muted); padding-bottom: 6px; }
+
+    /* gauge bar */
+    .gauge-track {
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+    .gauge-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.4s ease, background 0.3s;
+    }
+
+    .panel-comparison {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-style: italic;
+    }
+    .panel-description {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.7;
+      display: none;
+    }
+    .panel-description.visible { display: block; }
+
+    /* zone badge */
+    .zone-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .zone-badge.desired { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .zone-badge.typical { background: rgba(234,179,8,0.15); color: #facc15; }
+    .zone-badge.negative { background: rgba(239,68,68,0.15); color: #f87171; }
+
+    /* placeholder state */
+    .panel-placeholder {
+      text-align: center;
+      padding: 20px 0 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .panel-placeholder svg { opacity: 0.2; margin-bottom: 10px; }
+
+    /* info card */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .info-card h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .info-card .hinge-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+    }
+    .hinge-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: 0 14px 40px; }
+      .side-col { order: -1; }
+      header { padding: 18px 16px; }
+      .howto { max-width: 100%; }
+    }
+  </style>
 </head>
 
 <body>
 
-    <div class="dashboard">
-        <div class="main-col">
-            <div class="card" style="margin-bottom: 20px;">
-                <h2>The Influence Landscape (Scatter Distribution)</h2>
-                <div class="chart-container">
-                    <canvas id="scatterChart"></canvas>
-                </div>
-            </div>
-            <div class="card">
-                <h2>Ranked Influences</h2>
-                <div id="barChartScroll" style="height: 75vh; overflow-y: auto;">
-                    <canvas id="barChart"></canvas>
-                </div>
-            </div>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1>Hattie's Visible Learning</h1>
+          <p class="subtitle">
+            250+ educational influences ranked by effect size (Cohen's <em>d</em>), synthesized from
+            over 1,600 meta-analyses by John Hattie. The <strong>hinge point</strong> is d = 0.40 —
+            roughly the equivalent of one additional year of schooling.
+          </p>
         </div>
+        <div class="howto" role="note">
+          <strong>How to use</strong>
+          <ul>
+            <li>Filter by category using the buttons below</li>
+            <li>Click any bar or scatter dot to see details</li>
+            <li>Search by name in real time</li>
+            <li>Green = above hinge point (Zone of Desired Effects)</li>
+          </ul>
+        </div>
+      </div>
 
-        <div class="side-col">
-            <div class="card" id="impact-stats">
-                <div class="stat-label">Selected Influence</div>
-                <div id="active-name" style="font-weight: bold; min-height: 3em;">Click a data point</div>
-                <div class="stat-label">Effect Size</div>
-                <div id="active-score" class="stat-number">--</div>
-                <div id="active-comparison" style="font-style: italic; color: #7f8c8d;">Select a factor to see its power
-                    relative to a standard school year.</div>
-            </div>
+      <div class="zone-legend">
+        <span class="zone-pill"><span class="zone-dot" style="background:#22c55e"></span>Zone of Desired Effects (d ≥ 0.40)</span>
+        <span class="zone-pill"><span class="zone-dot" style="background:#eab308"></span>Typical Effects (0 – 0.40)</span>
+        <span class="zone-pill"><span class="zone-dot" style="background:#ef4444"></span>Negative Effects (d &lt; 0)</span>
+        <span class="zone-pill"><span class="zone-dot" style="background:#6366f1; border:2px dashed #6366f1; background:transparent"></span>Hinge point = 0.40</span>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <span class="filter-label">Category:</span>
+        <button class="filter-btn active" data-cat="All" id="btn-All">All</button>
+        <button class="filter-btn" data-cat="Student" id="btn-Student">Student</button>
+        <button class="filter-btn" data-cat="Curricula" id="btn-Curricula">Curricula</button>
+        <button class="filter-btn" data-cat="Home" id="btn-Home">Home</button>
+        <button class="filter-btn" data-cat="School" id="btn-School">School</button>
+        <button class="filter-btn" data-cat="Classroom" id="btn-Classroom">Classroom</button>
+        <button class="filter-btn" data-cat="Teacher" id="btn-Teacher">Teacher</button>
+        <button class="filter-btn" data-cat="Teaching" id="btn-Teaching">Teaching</button>
+        <select id="teachingSubCat" class="sub-select">
+          <option value="All">All Teaching</option>
+          <option value="TEACHING: Just Teaching">Just Teaching</option>
+          <option value="TEACHING: Focus on student learning strategies">Focus on Student Learning</option>
+          <option value="TEACHING: Focus on teaching/instructional strategies">Focus on Instructional Strategies</option>
+          <option value="TEACHING: Focus on implementation method">Focus on Implementation</option>
+        </select>
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="searchBox" type="text" placeholder="Search influences…" autocomplete="off">
         </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- LEFT COLUMN -->
+    <div class="main-col">
+      <!-- Scatter -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header">Influence Landscape — Scatter Distribution</div>
+        <div class="scatter-wrap">
+          <canvas id="scatterChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Bar list -->
+      <div class="card">
+        <div class="card-header">Ranked Influences</div>
+        <div id="countBadge"></div>
+        <div id="barScroll">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
     </div>
 
-    <script src="app.js"></script>
-</body>
+    <!-- RIGHT COLUMN -->
+    <div class="side-col">
+      <!-- Detail panel -->
+      <div class="panel" id="detailPanel">
+        <div id="panelContent">
+          <div class="panel-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 15l6 6M9 5v2M5 9h2M15 5v2M19 9h-2M5 15h2M9 19v-2M19 15h-2"/><circle cx="9" cy="9" r="4"/><circle cx="15" cy="15" r="4" opacity=".4"/></svg>
+            <div>Click any bar or dot<br>to explore an influence</div>
+          </div>
+        </div>
+      </div>
 
+      <!-- Reference card -->
+      <div class="info-card">
+        <h3>Effect Size Reference</h3>
+        <div class="hinge-line">
+          <span class="hinge-dot" style="background:#22c55e"></span>
+          <span><strong style="color:#4ade80">d ≥ 0.40</strong> — Zone of Desired Effects</span>
+        </div>
+        <div class="hinge-line">
+          <span class="hinge-dot" style="background:#eab308"></span>
+          <span><strong style="color:#facc15">d = 0.20–0.39</strong> — Developmental Effects</span>
+        </div>
+        <div class="hinge-line">
+          <span class="hinge-dot" style="background:#64748b"></span>
+          <span><strong style="color:#94a3b8">d = 0–0.19</strong> — Teacher Effects</span>
+        </div>
+        <div class="hinge-line">
+          <span class="hinge-dot" style="background:#ef4444"></span>
+          <span><strong style="color:#f87171">d &lt; 0</strong> — Negative Effects</span>
+        </div>
+        <p style="margin-top:12px; font-size:0.75rem;">
+          Source: <em>Visible Learning</em> (Hattie, 2023 update).
+          Each d-value is the average across all available meta-analyses for that factor.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
 </html>

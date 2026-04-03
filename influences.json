@@ -1,0 +1,1779 @@
+[
+  {
+    "name": "Student Expectations",
+    "score": 1.44,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": "When students are involved in predicting their own performance, they tend to reach those self-set bars. It is the most powerful predictor of success."
+  },
+  {
+    "name": "Self-Reported Grades",
+    "score": 1.33,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": "Similar to expectations; students are remarkably accurate at knowing their own level of achievement, which can be leveraged for goal setting."
+  },
+  {
+    "name": "Piagetian Programs",
+    "score": 1.28,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Prior Ability",
+    "score": 0.94,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Self-Efficacy",
+    "score": 0.92,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Deep Motivation and Approach",
+    "score": 0.69,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Field Independence",
+    "score": 0.68,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Relations of High School to University Achievement",
+    "score": 0.60,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Working Memory Strength",
+    "score": 0.57,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Full Compared to Pre-Term/Low Birth Weight",
+    "score": 0.57,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "Prior Achievement",
+    "score": 0.55,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Concentration / Persistence / Engagement",
+    "score": 0.56,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Perceived Task Value",
+    "score": 0.46,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Relative Age Within a Class",
+    "score": 0.45,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "Achieving Motivation and Approach",
+    "score": 0.44,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Positive Self-Concept",
+    "score": 0.41,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Reducing Anxiety",
+    "score": 0.42,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Motivation",
+    "score": 0.42,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Relating Creativity to Achievement",
+    "score": 0.40,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Attitude to Content Domains",
+    "score": 0.35,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Stereotype Threat",
+    "score": 0.33,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "ADHD – Treatment with Drugs",
+    "score": 0.32,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "Mindfulness",
+    "score": 0.29,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Grit / Incremental vs. Entity Thinking",
+    "score": 0.25,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Student Personality Attributes",
+    "score": 0.26,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Exercise / Relaxation",
+    "score": 0.26,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "Lack of Illness",
+    "score": 0.26,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "Relations of High School Achievement to Career Performance",
+    "score": 0.38,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Lack of Stress",
+    "score": 0.17,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Gender on Achievement",
+    "score": 0.08,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "Mastery Goals",
+    "score": 0.06,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Breastfeeding",
+    "score": 0.04,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "Positive Ethnic Self-Identity",
+    "score": 0.12,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Morning vs. Evening",
+    "score": 0.12,
+    "category": "Student",
+    "subcategory": "Beliefs, attitudes and dispositions",
+    "description": ""
+  },
+  {
+    "name": "Performance Goals",
+    "score": -0.01,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Lack of Sleep",
+    "score": -0.05,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "Surface Motivation and Approach",
+    "score": -0.11,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Non-Standard Dialect Use",
+    "score": -0.29,
+    "category": "Student",
+    "subcategory": "Prior knowledge and background",
+    "description": ""
+  },
+  {
+    "name": "Depression",
+    "score": -0.36,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Boredom",
+    "score": -0.49,
+    "category": "Student",
+    "subcategory": "Motivational approach, orientation",
+    "description": ""
+  },
+  {
+    "name": "Deafness",
+    "score": -0.61,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+  {
+    "name": "ADHD",
+    "score": -0.90,
+    "category": "Student",
+    "subcategory": "Physical influences",
+    "description": ""
+  },
+
+  {
+    "name": "Conceptual Change Programs",
+    "score": 0.99,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Jigsaw Method",
+    "score": 1.20,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Comprehensive Instructional Programs for Teachers",
+    "score": 0.72,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Vocabulary Programs",
+    "score": 0.62,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Creativity Programs",
+    "score": 0.62,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Phonics Instruction",
+    "score": 0.70,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Repeated Reading Programs",
+    "score": 0.75,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Spelling Programs",
+    "score": 0.58,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Tactile Stimulation Programs",
+    "score": 0.58,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Mathematics Programs",
+    "score": 0.59,
+    "category": "Curricula",
+    "subcategory": "Math and sciences",
+    "description": ""
+  },
+  {
+    "name": "Play Programs",
+    "score": 0.50,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Visual-Perception Programs",
+    "score": 0.55,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Science Programs",
+    "score": 0.48,
+    "category": "Curricula",
+    "subcategory": "Math and sciences",
+    "description": ""
+  },
+  {
+    "name": "Second/Third Chance Programs",
+    "score": 0.53,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Comprehensive Programs",
+    "score": 0.47,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Integrated Curricula Programs",
+    "score": 0.47,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Writing Programs",
+    "score": 0.45,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Outdoor/Adventure Programs",
+    "score": 0.43,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Exposure to Reading",
+    "score": 0.43,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Social Skills Programs",
+    "score": 0.39,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Career Interventions",
+    "score": 0.38,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Drama/Arts Programs",
+    "score": 0.38,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Chess Instruction",
+    "score": 0.34,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Motivation/Character Programs",
+    "score": 0.34,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Music Programs",
+    "score": 0.37,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Bilingual Programs",
+    "score": 0.36,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Manipulative Materials on Math",
+    "score": 0.30,
+    "category": "Curricula",
+    "subcategory": "Math and sciences",
+    "description": ""
+  },
+  {
+    "name": "Use of Calculators",
+    "score": 0.27,
+    "category": "Curricula",
+    "subcategory": "Math and sciences",
+    "description": ""
+  },
+  {
+    "name": "Extra-Curricula Programs",
+    "score": 0.20,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Sentence Combining Programs",
+    "score": 0.15,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+  {
+    "name": "Juvenile Delinquent Programs",
+    "score": 0.12,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Perceptual-Motor Programs",
+    "score": 0.08,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Diversity Courses",
+    "score": 0.09,
+    "category": "Curricula",
+    "subcategory": "Other curricula programs",
+    "description": ""
+  },
+  {
+    "name": "Whole Language Approach",
+    "score": 0.06,
+    "category": "Curricula",
+    "subcategory": "Reading, writing and the arts",
+    "description": ""
+  },
+
+  {
+    "name": "Collective Teacher Efficacy",
+    "score": 1.57,
+    "category": "School",
+    "subcategory": "Leadership",
+    "description": ""
+  },
+  {
+    "name": "Principals / School Leaders",
+    "score": 0.32,
+    "category": "School",
+    "subcategory": "Leadership",
+    "description": ""
+  },
+  {
+    "name": "School Climate",
+    "score": 0.32,
+    "category": "School",
+    "subcategory": "Leadership",
+    "description": ""
+  },
+  {
+    "name": "Desegregation",
+    "score": 0.28,
+    "category": "School",
+    "subcategory": "School compositional effects",
+    "description": ""
+  },
+  {
+    "name": "Pre-School Programs",
+    "score": 0.28,
+    "category": "School",
+    "subcategory": "Other school factors",
+    "description": ""
+  },
+  {
+    "name": "School Size (600–900 at Secondary)",
+    "score": 0.43,
+    "category": "School",
+    "subcategory": "School compositional effects",
+    "description": ""
+  },
+  {
+    "name": "Generalized School Effects",
+    "score": 0.48,
+    "category": "School",
+    "subcategory": "Other school factors",
+    "description": ""
+  },
+  {
+    "name": "External Accountability Systems",
+    "score": 0.31,
+    "category": "School",
+    "subcategory": "School resourcing",
+    "description": ""
+  },
+  {
+    "name": "Summer School",
+    "score": 0.23,
+    "category": "School",
+    "subcategory": "Types of school",
+    "description": ""
+  },
+  {
+    "name": "Religious Schools",
+    "score": 0.24,
+    "category": "School",
+    "subcategory": "Types of school",
+    "description": ""
+  },
+  {
+    "name": "Counseling Effects",
+    "score": 0.35,
+    "category": "School",
+    "subcategory": "Other school factors",
+    "description": ""
+  },
+  {
+    "name": "Out-of-School Curricula Experiences",
+    "score": 0.26,
+    "category": "School",
+    "subcategory": "School compositional effects",
+    "description": ""
+  },
+  {
+    "name": "Finances",
+    "score": 0.21,
+    "category": "School",
+    "subcategory": "School resourcing",
+    "description": ""
+  },
+  {
+    "name": "Middle Schools' Interventions",
+    "score": 0.08,
+    "category": "School",
+    "subcategory": "School compositional effects",
+    "description": ""
+  },
+  {
+    "name": "Diverse Student Body",
+    "score": 0.10,
+    "category": "School",
+    "subcategory": "School compositional effects",
+    "description": ""
+  },
+  {
+    "name": "Modifying School Calendars/Timetables",
+    "score": 0.09,
+    "category": "School",
+    "subcategory": "Other school factors",
+    "description": ""
+  },
+  {
+    "name": "Charter Schools",
+    "score": 0.09,
+    "category": "School",
+    "subcategory": "Types of school",
+    "description": ""
+  },
+  {
+    "name": "School Choice Programs",
+    "score": 0.12,
+    "category": "School",
+    "subcategory": "School compositional effects",
+    "description": ""
+  },
+  {
+    "name": "College Halls of Residence",
+    "score": 0.05,
+    "category": "School",
+    "subcategory": "School compositional effects",
+    "description": ""
+  },
+  {
+    "name": "Single-Sex Schools",
+    "score": 0.08,
+    "category": "School",
+    "subcategory": "Types of school",
+    "description": ""
+  },
+  {
+    "name": "Summer Vacation Effect",
+    "score": -0.02,
+    "category": "School",
+    "subcategory": "Types of school",
+    "description": ""
+  },
+  {
+    "name": "Suspension/Expelling Students",
+    "score": -0.20,
+    "category": "School",
+    "subcategory": "Other school factors",
+    "description": ""
+  },
+
+  {
+    "name": "Parental Involvement",
+    "score": 0.50,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": ""
+  },
+  {
+    "name": "Positive Family/Home Dynamics",
+    "score": 0.52,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": ""
+  },
+  {
+    "name": "Socio-Economic Status",
+    "score": 0.52,
+    "category": "Home",
+    "subcategory": "Family resources",
+    "description": ""
+  },
+  {
+    "name": "Early Years' Interventions",
+    "score": 0.44,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": ""
+  },
+  {
+    "name": "Home Visiting",
+    "score": 0.29,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": ""
+  },
+  {
+    "name": "Intact (Two-Parent) Families",
+    "score": 0.23,
+    "category": "Home",
+    "subcategory": "Family structure",
+    "description": ""
+  },
+  {
+    "name": "Engaged vs. Disengaged Fathers",
+    "score": 0.20,
+    "category": "Home",
+    "subcategory": "Family structure",
+    "description": ""
+  },
+  {
+    "name": "Adopted vs. Non-Adopted Care",
+    "score": 0.25,
+    "category": "Home",
+    "subcategory": "Family structure",
+    "description": ""
+  },
+  {
+    "name": "Other Family Structure",
+    "score": 0.16,
+    "category": "Home",
+    "subcategory": "Family structure",
+    "description": ""
+  },
+  {
+    "name": "Parental Autonomy Support",
+    "score": 0.15,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": ""
+  },
+  {
+    "name": "Non-Immigrant Background",
+    "score": 0.01,
+    "category": "Home",
+    "subcategory": "Family resources",
+    "description": ""
+  },
+  {
+    "name": "Parental Employment",
+    "score": 0.03,
+    "category": "Home",
+    "subcategory": "Family resources",
+    "description": ""
+  },
+  {
+    "name": "Family on Welfare/State Aid",
+    "score": -0.12,
+    "category": "Home",
+    "subcategory": "Family resources",
+    "description": ""
+  },
+  {
+    "name": "Parental Military Deployment",
+    "score": -0.16,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": ""
+  },
+  {
+    "name": "Television",
+    "score": -0.18,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": "Excessive consumption of non-educational media negatively correlates with academic performance and engagement."
+  },
+  {
+    "name": "Corporal Punishment in the Home",
+    "score": -0.33,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": ""
+  },
+  {
+    "name": "Moving Between Schools",
+    "score": -0.34,
+    "category": "Home",
+    "subcategory": "Home environment",
+    "description": "Moving schools frequently disrupts the 'social capital' of a student and leads to gaps in curriculum coverage."
+  },
+
+  {
+    "name": "Positive Peer Influences",
+    "score": 0.53,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Strong Classroom Cohesion",
+    "score": 0.44,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Acceleration Programs",
+    "score": 0.68,
+    "category": "Classroom",
+    "subcategory": "School curricula for gifted students",
+    "description": ""
+  },
+  {
+    "name": "Enrichment Programs",
+    "score": 0.53,
+    "category": "Classroom",
+    "subcategory": "School curricula for gifted students",
+    "description": ""
+  },
+  {
+    "name": "Behavioral Intervention Programs",
+    "score": 0.62,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Small Group Learning",
+    "score": 0.47,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": ""
+  },
+  {
+    "name": "Mainstreaming/Inclusion",
+    "score": 0.27,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": ""
+  },
+  {
+    "name": "Ability Grouping for Gifted Students",
+    "score": 0.30,
+    "category": "Classroom",
+    "subcategory": "School curricula for gifted students",
+    "description": ""
+  },
+  {
+    "name": "Classroom Management",
+    "score": 0.35,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Cognitive Behavioral Programs",
+    "score": 0.29,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Decreasing Disruptive Behavior",
+    "score": 0.34,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Within Class Grouping",
+    "score": 0.18,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": ""
+  },
+  {
+    "name": "Tracking/Streaming",
+    "score": 0.12,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": ""
+  },
+  {
+    "name": "Detracking",
+    "score": 0.09,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": ""
+  },
+  {
+    "name": "Background Music",
+    "score": 0.10,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Mentoring",
+    "score": 0.12,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Open vs. Traditional Classrooms",
+    "score": 0.01,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": ""
+  },
+  {
+    "name": "Multi-Grade/Age Classes",
+    "score": 0.04,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": ""
+  },
+  {
+    "name": "Reducing Class Size",
+    "score": 0.21,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": "While popular with parents and teachers, reducing class size has a relatively small impact compared to changing HOW teachers teach."
+  },
+  {
+    "name": "Students Feeling Disliked",
+    "score": -0.19,
+    "category": "Classroom",
+    "subcategory": "Classroom influences",
+    "description": ""
+  },
+  {
+    "name": "Retention (Holding Students Back)",
+    "score": -0.32,
+    "category": "Classroom",
+    "subcategory": "Classroom composition effects",
+    "description": "Holding a student back a year is one of the few interventions with a consistently negative impact on achievement and social-emotional well-being."
+  },
+
+  {
+    "name": "Teacher Clarity",
+    "score": 0.75,
+    "category": "Teacher",
+    "subcategory": "Teacher attributes",
+    "description": "When students understand the learning intentions and success criteria, their achievement increases significantly."
+  },
+  {
+    "name": "Teacher Credibility",
+    "score": 0.90,
+    "category": "Teacher",
+    "subcategory": "Teacher attributes",
+    "description": ""
+  },
+  {
+    "name": "Teacher Estimates of Achievement",
+    "score": 1.29,
+    "category": "Teacher",
+    "subcategory": "Teacher attributes",
+    "description": ""
+  },
+  {
+    "name": "Teacher Expectations",
+    "score": 0.43,
+    "category": "Teacher",
+    "subcategory": "Teacher attributes",
+    "description": ""
+  },
+  {
+    "name": "Teachers Not Labeling Students",
+    "score": 0.61,
+    "category": "Teacher",
+    "subcategory": "Teacher-student interactions",
+    "description": ""
+  },
+  {
+    "name": "Teacher-Student Relationships",
+    "score": 0.52,
+    "category": "Teacher",
+    "subcategory": "Teacher-student interactions",
+    "description": ""
+  },
+  {
+    "name": "Student Rating of Quality of Teaching",
+    "score": 0.50,
+    "category": "Teacher",
+    "subcategory": "Teacher-student interactions",
+    "description": ""
+  },
+  {
+    "name": "Micro-Teaching / Video Review of Lessons",
+    "score": 0.88,
+    "category": "Teacher",
+    "subcategory": "Teacher education",
+    "description": ""
+  },
+  {
+    "name": "Professional Development Programs",
+    "score": 0.41,
+    "category": "Teacher",
+    "subcategory": "Teacher education",
+    "description": ""
+  },
+  {
+    "name": "Average Teacher Effects",
+    "score": 0.32,
+    "category": "Teacher",
+    "subcategory": "Teacher attributes",
+    "description": ""
+  },
+  {
+    "name": "Teacher Personality Attributes",
+    "score": 0.23,
+    "category": "Teacher",
+    "subcategory": "Teacher attributes",
+    "description": ""
+  },
+  {
+    "name": "Teacher Verbal Ability",
+    "score": 0.22,
+    "category": "Teacher",
+    "subcategory": "Teacher attributes",
+    "description": ""
+  },
+  {
+    "name": "Initial Teacher Training Programs",
+    "score": 0.12,
+    "category": "Teacher",
+    "subcategory": "Teacher education",
+    "description": ""
+  },
+  {
+    "name": "Teacher Subject Matter Knowledge",
+    "score": 0.11,
+    "category": "Teacher",
+    "subcategory": "Teacher education",
+    "description": ""
+  },
+  {
+    "name": "Teacher Performance Pay",
+    "score": 0.05,
+    "category": "Teacher",
+    "subcategory": "Teacher attributes",
+    "description": ""
+  },
+
+  {
+    "name": "Transfer Strategies",
+    "score": 0.86,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Deliberate Practice",
+    "score": 0.79,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Summarization",
+    "score": 0.79,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Effort",
+    "score": 0.77,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Elaboration and Organization",
+    "score": 0.75,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Evaluation and Reflection",
+    "score": 0.75,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Mnemonics",
+    "score": 0.76,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Planning and Prediction",
+    "score": 0.76,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Rehearsal and Memorization",
+    "score": 0.73,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Help Seeking",
+    "score": 0.72,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Strategy to Integrate with Prior Knowledge",
+    "score": 0.93,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Cognitive Task Analysis",
+    "score": 1.29,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Response to Intervention",
+    "score": 1.29,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Scaffolding",
+    "score": 0.82,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Classroom Discussion",
+    "score": 0.82,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Reciprocal Teaching",
+    "score": 0.74,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Feedback",
+    "score": 0.70,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": "One of the most powerful influences, though it is most effective when it is 'just in time' and 'just for me.'"
+  },
+  {
+    "name": "Outlining and Transforming",
+    "score": 0.66,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Concept Mapping",
+    "score": 0.64,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Problem-Solving Teaching",
+    "score": 0.68,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Learning Goals vs. No Goals",
+    "score": 0.68,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Meta-Cognitive Strategies",
+    "score": 0.60,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Appropriately Challenging Goals",
+    "score": 0.59,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Self-Regulation Strategies",
+    "score": 0.52,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Spaced vs. Mass Practice",
+    "score": 0.60,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Direct Instruction",
+    "score": 0.60,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Self-Verbalization and Self-Questioning",
+    "score": 0.55,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Strategy Monitoring",
+    "score": 0.58,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Service Learning",
+    "score": 0.58,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Cooperative vs. Individualistic Learning",
+    "score": 0.55,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Practice Testing",
+    "score": 0.54,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Peer Tutoring",
+    "score": 0.53,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Cooperative vs. Competitive Learning",
+    "score": 0.53,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Time on Task",
+    "score": 0.49,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Providing Formative Evaluation",
+    "score": 0.48,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Questioning",
+    "score": 0.48,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Clear Goal Intentions",
+    "score": 0.48,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "ICT (Information Communications Technology)",
+    "score": 0.47,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Study Skills",
+    "score": 0.46,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Imagery",
+    "score": 0.45,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Inductive Teaching",
+    "score": 0.44,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Explicit Teaching Strategies",
+    "score": 0.57,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Mastery Learning",
+    "score": 0.57,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Elaborative Interrogation",
+    "score": 0.42,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Behavioral Organizers",
+    "score": 0.42,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Cooperative Learning",
+    "score": 0.40,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Goal Commitment",
+    "score": 0.40,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Inquiry-Based Teaching",
+    "score": 0.40,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "After-School Programs",
+    "score": 0.40,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Note Taking",
+    "score": 0.50,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Record Keeping",
+    "score": 0.52,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Underlining and Highlighting",
+    "score": 0.50,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Philosophy in Schools",
+    "score": 0.43,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Teaching Communication Skills and Strategies",
+    "score": 0.43,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Setting Standards for Self-Judgement",
+    "score": 0.62,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Worked Examples",
+    "score": 0.37,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Teaching Creative Thinking",
+    "score": 0.34,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Collaborative Learning",
+    "score": 0.34,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Matching Style of Learning",
+    "score": 0.31,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Teaching Test Taking and Coaching",
+    "score": 0.30,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Technology in Other Subjects",
+    "score": 0.55,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Interactive Video Methods",
+    "score": 0.54,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Intelligent Tutoring Systems",
+    "score": 0.48,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology with Learning Needs Students",
+    "score": 0.57,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology with Elementary Students",
+    "score": 0.44,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Gaming/Simulations",
+    "score": 0.35,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology in Mathematics",
+    "score": 0.33,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology in Writing",
+    "score": 0.42,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology with College Students",
+    "score": 0.42,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Mobile Phones",
+    "score": 0.37,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Online and Digital Tools",
+    "score": 0.29,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology in Reading/Literacy",
+    "score": 0.29,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Interventions for Students with Learning Needs",
+    "score": 0.77,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Whole-School Improvement Programs",
+    "score": 0.28,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Co- or Team Teaching",
+    "score": 0.19,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology in Science",
+    "score": 0.23,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology in Small Groups",
+    "score": 0.21,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Discovery-Based Teaching",
+    "score": 0.21,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Problem-Based Learning",
+    "score": 0.26,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Interleaved Practice",
+    "score": 0.21,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Student-Centered Teaching",
+    "score": 0.36,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Aptitude/Treatment Interactions",
+    "score": 0.19,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Volunteer Tutors",
+    "score": 0.26,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Individualized Instruction",
+    "score": 0.23,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Programmed Instruction",
+    "score": 0.23,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Clickers",
+    "score": 0.22,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Visual/Audio-Visual Methods",
+    "score": 0.22,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Student Support Programs – College",
+    "score": 0.21,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Adjunct Aids",
+    "score": 0.32,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Use of PowerPoint",
+    "score": 0.26,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Competitive vs. Individualistic Learning",
+    "score": 0.24,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  },
+  {
+    "name": "Technology in Distance Education",
+    "score": 0.01,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Student Control over Learning",
+    "score": 0.02,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on student learning strategies",
+    "description": ""
+  },
+  {
+    "name": "Home-School Programs",
+    "score": 0.16,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "One-on-One Laptops",
+    "score": 0.16,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Web-Based Learning",
+    "score": 0.18,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Learning Hierarchies-Based Approach",
+    "score": 0.19,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Distance Education",
+    "score": 0.13,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Technology with High School Students",
+    "score": 0.30,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": ""
+  },
+  {
+    "name": "Homework",
+    "score": 0.29,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on implementation method",
+    "description": "Has a much higher impact in secondary school than in primary school, where its effect is nearly zero."
+  },
+  {
+    "name": "Different Types of Testing",
+    "score": 0.12,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Focus on teaching/instructional strategies",
+    "description": ""
+  },
+  {
+    "name": "Humor",
+    "score": 0.04,
+    "category": "Teaching",
+    "subcategory": "TEACHING: Just Teaching",
+    "description": ""
+  }
+]

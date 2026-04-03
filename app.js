@@ -1,143 +1,228 @@
-async function initDashboard() {
-    const response = await fetch('influences.md');
-    const text = await response.text();
+// ── State ──────────────────────────────────────────────────────────────────
+let allData = [];
+let filteredData = [];
+let barChartInstance = null;
+let scatterChartInstance = null;
+let activeCategory = 'All';
+let activeSubCat = 'All';
+let searchQuery = '';
+let selectedItem = null;
 
-    const lines = text.split(/\r?\n/);
-    const dataPoints = [];
-
-    for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line) continue;
-
-        // Keep rank number in label
-        const match = line.match(/^(\d+)\s+(.+?)\s+([−–-]?\d+\.\d{2})$/);
-        if (!match) continue;
-
-        const rank = match[1];
-        const name = match[2].trim();
-        const score = parseFloat(match[3].replace(/[−–]/g, '-'));
-
-        dataPoints.push({
-            rank: parseInt(rank, 10),
-            name: `${rank} ${name}`,
-            score
-        });
-    }
-
-    dataPoints.sort((a, b) => b.score - a.score);
-    renderCharts(dataPoints);
+// ── Boot ───────────────────────────────────────────────────────────────────
+async function init() {
+    const res = await fetch('influences.json');
+    allData = await res.json();
+    applyFilters();
+    bindControls();
 }
 
-function renderCharts(data) {
-    const barCanvas = document.getElementById('barChart');
-    const scatterCanvas = document.getElementById('scatterChart');
+// ── Controls ───────────────────────────────────────────────────────────────
+function bindControls() {
+    // category filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.dataset.cat;
 
-    const ctxBar = barCanvas.getContext('2d');
-    const ctxScatter = scatterCanvas.getContext('2d');
-
-    // One row per influence
-    const rowHeight = 26;
-    const chartHeight = data.length * rowHeight;
-
-    // Important: set actual canvas render size, not CSS style height
-    barCanvas.width = barCanvas.parentElement.clientWidth - 10;
-    barCanvas.height = chartHeight;
-
-    const commonOptions = {
-        responsive: false,
-        maintainAspectRatio: false,
-        onClick: (e, elements) => {
-            if (elements.length > 0) {
-                const index = elements[0].index;
-                updateImpactUI(data[index]);
+            // show/hide Teaching subcategory dropdown
+            const subSel = document.getElementById('teachingSubCat');
+            if (activeCategory === 'Teaching') {
+                subSel.classList.add('visible');
+            } else {
+                subSel.classList.remove('visible');
+                activeSubCat = 'All';
+                subSel.value = 'All';
             }
-        }
-    };
+            applyFilters();
+        });
+    });
 
-    new Chart(ctxBar, {
-        type: 'bar',
+    // teaching sub-category dropdown
+    document.getElementById('teachingSubCat').addEventListener('change', e => {
+        activeSubCat = e.target.value;
+        applyFilters();
+    });
+
+    // search
+    document.getElementById('searchBox').addEventListener('input', e => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        applyFilters();
+    });
+}
+
+// ── Filtering ──────────────────────────────────────────────────────────────
+function applyFilters() {
+    filteredData = allData.filter(d => {
+        const catOk = activeCategory === 'All' || d.category === activeCategory;
+        const subOk = activeCategory !== 'Teaching' || activeSubCat === 'All' || d.subcategory === activeSubCat;
+        const searchOk = !searchQuery || d.name.toLowerCase().includes(searchQuery);
+        return catOk && subOk && searchOk;
+    });
+
+    // sort by score descending
+    filteredData.sort((a, b) => b.score - a.score);
+
+    document.getElementById('countBadge').textContent =
+        `${filteredData.length} influence${filteredData.length !== 1 ? 's' : ''}`;
+
+    renderCharts();
+}
+
+// ── Color helpers ──────────────────────────────────────────────────────────
+function barColor(score) {
+    if (score >= 0.4)  return 'rgba(34,197,94,0.75)';
+    if (score >= 0)    return 'rgba(234,179,8,0.65)';
+    return 'rgba(239,68,68,0.75)';
+}
+function dotColor(score) {
+    if (score >= 0.4)  return 'rgba(34,197,94,0.7)';
+    if (score >= 0)    return 'rgba(234,179,8,0.6)';
+    return 'rgba(239,68,68,0.7)';
+}
+
+// ── Chart rendering ────────────────────────────────────────────────────────
+function renderCharts() {
+    renderScatter();
+    renderBar();
+}
+
+function renderScatter() {
+    const canvas = document.getElementById('scatterChart');
+    const ctx = canvas.getContext('2d');
+
+    if (scatterChartInstance) scatterChartInstance.destroy();
+
+    // Deterministic jitter so dots don't jump on re-render
+    const points = filteredData.map((d, i) => ({
+        x: d.score,
+        y: ((i * 137.508) % 10) - 5   // golden-ratio jitter, stable
+    }));
+
+    scatterChartInstance = new Chart(ctx, {
+        type: 'scatter',
         data: {
-            labels: data.map(d => d.name),
             datasets: [{
-                label: 'Effect Size',
-                data: data.map(d => d.score),
-                backgroundColor: data.map(d => d.score >= 0.4 ? '#27ae60' : '#e74c3c'),
-                borderWidth: 0,
-                barThickness: 16,
-                maxBarThickness: 16,
-                categoryPercentage: 0.9,
-                barPercentage: 0.9
+                label: 'Influences',
+                data: points,
+                backgroundColor: filteredData.map(d => dotColor(d.score)),
+                pointRadius: 6,
+                hoverRadius: 9,
+                pointHoverBorderColor: '#fff',
+                pointHoverBorderWidth: 1.5
             }]
         },
         options: {
-            ...commonOptions,
-            indexAxis: 'y',
-            animation: false,
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 300 },
+            onClick: (e, elements) => {
+                if (elements.length > 0) {
+                    updatePanel(filteredData[elements[0].index]);
+                }
+            },
+            scales: {
+                y: { display: false },
+                x: {
+                    title: { display: true, text: 'Effect Size (d)', color: '#64748b', font: { size: 11 } },
+                    grid: {
+                        color: ctx => {
+                            const v = ctx.tick?.value;
+                            if (v === 0.4) return 'rgba(99,102,241,0.5)';
+                            if (v === 0)   return 'rgba(255,255,255,0.08)';
+                            return 'rgba(255,255,255,0.04)';
+                        }
+                    },
+                    ticks: { color: '#64748b', font: { size: 11 } },
+                    border: { color: 'transparent' }
+                }
+            },
             plugins: {
                 legend: { display: false },
                 tooltip: {
+                    backgroundColor: '#1a1d27',
+                    borderColor: 'rgba(255,255,255,0.1)',
+                    borderWidth: 1,
                     callbacks: {
-                        label: (ctx) => `${data[ctx.dataIndex].name}: ${ctx.raw.toFixed(2)}`
+                        label: ctx => {
+                            const item = filteredData[ctx.dataIndex];
+                            return `  ${item.name}  →  d = ${item.score.toFixed(2)}`;
+                        }
                     }
+                }
+            }
+        }
+    });
+}
+
+function renderBar() {
+    const canvas = document.getElementById('barChart');
+    const ctx = canvas.getContext('2d');
+
+    if (barChartInstance) barChartInstance.destroy();
+
+    const ROW_H = 28;
+    canvas.width  = canvas.parentElement.clientWidth - 2;
+    canvas.height = filteredData.length * ROW_H;
+
+    barChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: filteredData.map(d => d.name),
+            datasets: [{
+                label: 'Effect Size',
+                data: filteredData.map(d => d.score),
+                backgroundColor: filteredData.map(d => barColor(d.score)),
+                borderWidth: 0,
+                barThickness: 16,
+                maxBarThickness: 18,
+            }]
+        },
+        options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            animation: false,
+            onClick: (e, elements) => {
+                if (elements.length > 0) {
+                    updatePanel(filteredData[elements[0].index]);
                 }
             },
             scales: {
                 y: {
                     ticks: {
                         autoSkip: false,
-                        font: { size: 12 }
+                        font: { size: 11 },
+                        color: '#94a3b8',
+                        padding: 4
                     },
-                    grid: { display: false }
+                    grid: { display: false },
+                    border: { color: 'transparent' }
                 },
                 x: {
-                    ticks: {
-                        font: { size: 12 }
+                    ticks: { color: '#64748b', font: { size: 10 } },
+                    grid: {
+                        color: ctx => {
+                            const v = ctx.tick?.value;
+                            if (v === 0.4) return 'rgba(99,102,241,0.4)';
+                            if (v === 0)   return 'rgba(255,255,255,0.08)';
+                            return 'rgba(255,255,255,0.04)';
+                        }
                     },
-                    grid: {
-                        color: '#eee'
-                    }
-                }
-            }
-        }
-    });
-
-    new Chart(ctxScatter, {
-        type: 'scatter',
-        data: {
-            datasets: [{
-                label: 'Influences',
-                data: data.map(d => ({ x: d.score, y: Math.random() * 10 - 5 })),
-                backgroundColor: data.map(d =>
-                    d.score >= 0.4
-                        ? 'rgba(39, 174, 96, 0.6)'
-                        : 'rgba(231, 76, 60, 0.6)'
-                ),
-                pointRadius: 8,
-                hoverRadius: 12
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            onClick: (e, elements) => {
-                if (elements.length > 0) {
-                    const index = elements[0].index;
-                    updateImpactUI(data[index]);
-                }
-            },
-            scales: {
-                y: { display: false },
-                x: {
-                    title: { display: true, text: 'Effect Size (d)' },
-                    grid: {
-                        color: (c) => c.tick.value === 0.4 ? 'red' : '#eee'
-                    }
+                    border: { color: 'transparent' }
                 }
             },
             plugins: {
+                legend: { display: false },
                 tooltip: {
+                    backgroundColor: '#1a1d27',
+                    borderColor: 'rgba(255,255,255,0.1)',
+                    borderWidth: 1,
                     callbacks: {
-                        label: (ctx) => `${data[ctx.dataIndex].name}: ${ctx.raw.x.toFixed(2)}`
+                        label: ctx => {
+                            const item = filteredData[ctx.dataIndex];
+                            return `  d = ${item.score.toFixed(2)}  •  ${item.subcategory}`;
+                        }
                     }
                 }
             }
@@ -145,23 +230,67 @@ function renderCharts(data) {
     });
 }
 
-function updateImpactUI(item) {
-    const hinge = 0.40;
-    const multiplier = (item.score / hinge).toFixed(1);
+// ── Side Panel ─────────────────────────────────────────────────────────────
+function updatePanel(item) {
+    selectedItem = item;
+    const hinge = 0.4;
+    const maxRange = 1.6; // for gauge width calc
 
-    document.getElementById('active-name').innerText = item.name;
-    document.getElementById('active-score').innerText = item.score.toFixed(2);
-
-    let comparisonText = "";
+    let zone, zoneClass, comparisonText;
     if (item.score >= hinge) {
-        comparisonText = `This is ${multiplier}x more powerful than the average educational intervention. It's in the "Zone of Desired Effects."`;
-    } else if (item.score > 0) {
-        comparisonText = `This provides only ${Math.round(multiplier * 100)}% of the expected annual growth. Standard schooling is more effective.`;
+        const mult = (item.score / hinge).toFixed(1);
+        zone = 'Zone of Desired Effects';
+        zoneClass = 'desired';
+        comparisonText = `This is <strong>${mult}×</strong> more powerful than the average educational intervention.`;
+    } else if (item.score >= 0) {
+        const pct = Math.round((item.score / hinge) * 100);
+        zone = 'Typical / Developmental Effect';
+        zoneClass = 'typical';
+        comparisonText = `Provides roughly <strong>${pct}%</strong> of the impact expected from a high-leverage intervention. Below the hinge point.`;
     } else {
-        comparisonText = `This actually has a negative impact on student learning.`;
+        zone = 'Negative Effect';
+        zoneClass = 'negative';
+        comparisonText = `This factor is associated with <strong>reduced</strong> student achievement. Avoid or mitigate.`;
     }
 
-    document.getElementById('active-comparison').innerText = comparisonText;
+    // Gauge fill: 0% at d=-1, 100% at d=1.6, hinge at 43%
+    const gaugePct = Math.max(0, Math.min(100, ((item.score + 1) / (maxRange + 1)) * 100));
+    const gaugeColor = item.score >= hinge ? '#22c55e' : item.score >= 0 ? '#eab308' : '#ef4444';
+    const scoreColor = gaugeColor;
+
+    const descBlock = item.description
+        ? `<div class="panel-description visible">${escapeHtml(item.description)}</div>`
+        : '';
+
+    document.getElementById('panelContent').innerHTML = `
+        <div class="panel-label">Selected Influence</div>
+        <div class="panel-name">${escapeHtml(item.name)}</div>
+        <div class="panel-category">${escapeHtml(item.category)} › ${escapeHtml(item.subcategory)}</div>
+
+        <div class="panel-label">Effect Size (Cohen's d)</div>
+        <div class="score-row">
+            <div class="score-big" style="color:${scoreColor}">${item.score.toFixed(2)}</div>
+            <div class="score-label">Cohen's d<br><span style="font-size:0.7rem;opacity:.6">hinge = 0.40</span></div>
+        </div>
+
+        <div class="gauge-track">
+            <div class="gauge-fill" style="width:${gaugePct}%; background:${gaugeColor}"></div>
+        </div>
+
+        <span class="zone-badge ${zoneClass}">${zone}</span>
+
+        <p class="panel-comparison" style="margin-top:12px">${comparisonText}</p>
+        ${descBlock}
+    `;
 }
 
-initDashboard();
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;');
+}
+
+// ── Go ─────────────────────────────────────────────────────────────────────
+init();
