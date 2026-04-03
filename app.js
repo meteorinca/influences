@@ -49,6 +49,18 @@ function bindControls() {
         searchQuery = e.target.value.toLowerCase().trim();
         applyFilters();
     });
+
+    // theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+            document.documentElement.removeAttribute('data-theme');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        renderCharts();
+        if (selectedItem) updatePanel(selectedItem);
+    });
 }
 
 // ── Filtering ──────────────────────────────────────────────────────────────
@@ -70,15 +82,18 @@ function applyFilters() {
 }
 
 // ── Color helpers ──────────────────────────────────────────────────────────
+function isDarkTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+}
 function barColor(score) {
-    if (score >= 0.4)  return 'rgba(34,197,94,0.75)';
-    if (score >= 0)    return 'rgba(234,179,8,0.65)';
-    return 'rgba(239,68,68,0.75)';
+    if (score >= 0.4)  return isDarkTheme() ? 'rgba(34,197,94,0.75)' : 'rgba(16,185,129,0.85)';
+    if (score >= 0)    return isDarkTheme() ? 'rgba(234,179,8,0.65)' : 'rgba(245,158,11,0.85)';
+    return isDarkTheme() ? 'rgba(239,68,68,0.75)' : 'rgba(244,63,94,0.85)';
 }
 function dotColor(score) {
-    if (score >= 0.4)  return 'rgba(34,197,94,0.7)';
-    if (score >= 0)    return 'rgba(234,179,8,0.6)';
-    return 'rgba(239,68,68,0.7)';
+    if (score >= 0.4)  return isDarkTheme() ? 'rgba(34,197,94,0.7)' : 'rgba(16,185,129,0.8)';
+    if (score >= 0)    return isDarkTheme() ? 'rgba(234,179,8,0.6)' : 'rgba(245,158,11,0.8)';
+    return isDarkTheme() ? 'rgba(239,68,68,0.7)' : 'rgba(244,63,94,0.8)';
 }
 
 // ── Chart rendering ────────────────────────────────────────────────────────
@@ -115,7 +130,7 @@ function renderScatter() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            animation: { duration: 300 },
+            animation: { duration: 1000, easing: 'easeOutQuart' },
             onClick: (e, elements) => {
                 if (elements.length > 0) {
                     updatePanel(filteredData[elements[0].index]);
@@ -124,24 +139,29 @@ function renderScatter() {
             scales: {
                 y: { display: false },
                 x: {
-                    title: { display: true, text: 'Effect Size (d)', color: '#64748b', font: { size: 11 } },
+                    title: { display: true, text: 'Effect Size (d)', color: '#6b7280', font: { size: 11 } },
                     grid: {
                         color: ctx => {
                             const v = ctx.tick?.value;
-                            if (v === 0.4) return 'rgba(99,102,241,0.5)';
-                            if (v === 0)   return 'rgba(255,255,255,0.08)';
-                            return 'rgba(255,255,255,0.04)';
+                            const alpha1 = isDarkTheme() ? '0.08' : '0.08';
+                            const alpha2 = isDarkTheme() ? '0.04' : '0.04';
+                            const baseC = isDarkTheme() ? '255,255,255' : '0,0,0';
+                            if (v === 0.4) return isDarkTheme() ? 'rgba(99,102,241,0.5)' : 'rgba(79,70,229,0.3)';
+                            if (v === 0)   return `rgba(${baseC},${alpha1})`;
+                            return `rgba(${baseC},${alpha2})`;
                         }
                     },
-                    ticks: { color: '#64748b', font: { size: 11 } },
+                    ticks: { color: '#6b7280', font: { size: 11 } },
                     border: { color: 'transparent' }
                 }
             },
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#1a1d27',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: isDarkTheme() ? '#1a1d27' : '#ffffff',
+                    titleColor: isDarkTheme() ? '#e2e8f0' : '#1f2937',
+                    bodyColor: isDarkTheme() ? '#e2e8f0' : '#1f2937',
+                    borderColor: isDarkTheme() ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
                     borderWidth: 1,
                     callbacks: {
                         label: ctx => {
@@ -182,7 +202,7 @@ function renderBar() {
             responsive: false,
             maintainAspectRatio: false,
             indexAxis: 'y',
-            animation: false,
+            animation: { duration: 1000, easing: 'easeOutQuart' },
             onClick: (e, elements) => {
                 if (elements.length > 0) {
                     updatePanel(filteredData[elements[0].index]);
@@ -193,20 +213,23 @@ function renderBar() {
                     ticks: {
                         autoSkip: false,
                         font: { size: 11 },
-                        color: '#94a3b8',
+                        color: '#6b7280',
                         padding: 4
                     },
                     grid: { display: false },
                     border: { color: 'transparent' }
                 },
                 x: {
-                    ticks: { color: '#64748b', font: { size: 10 } },
+                    ticks: { color: '#6b7280', font: { size: 10 } },
                     grid: {
                         color: ctx => {
                             const v = ctx.tick?.value;
-                            if (v === 0.4) return 'rgba(99,102,241,0.4)';
-                            if (v === 0)   return 'rgba(255,255,255,0.08)';
-                            return 'rgba(255,255,255,0.04)';
+                            const alpha1 = isDarkTheme() ? '0.08' : '0.08';
+                            const alpha2 = isDarkTheme() ? '0.04' : '0.04';
+                            const baseC = isDarkTheme() ? '255,255,255' : '0,0,0';
+                            if (v === 0.4) return isDarkTheme() ? 'rgba(99,102,241,0.4)' : 'rgba(79,70,229,0.2)';
+                            if (v === 0)   return `rgba(${baseC},${alpha1})`;
+                            return `rgba(${baseC},${alpha2})`;
                         }
                     },
                     border: { color: 'transparent' }
@@ -215,8 +238,10 @@ function renderBar() {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#1a1d27',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: isDarkTheme() ? '#1a1d27' : '#ffffff',
+                    titleColor: isDarkTheme() ? '#e2e8f0' : '#1f2937',
+                    bodyColor: isDarkTheme() ? '#e2e8f0' : '#1f2937',
+                    borderColor: isDarkTheme() ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
                     borderWidth: 1,
                     callbacks: {
                         label: ctx => {
@@ -255,7 +280,7 @@ function updatePanel(item) {
 
     // Gauge fill: 0% at d=-1, 100% at d=1.6, hinge at 43%
     const gaugePct = Math.max(0, Math.min(100, ((item.score + 1) / (maxRange + 1)) * 100));
-    const gaugeColor = item.score >= hinge ? '#22c55e' : item.score >= 0 ? '#eab308' : '#ef4444';
+    const gaugeColor = item.score >= hinge ? (isDarkTheme()?'#22c55e':'#10b981') : item.score >= 0 ? (isDarkTheme()?'#eab308':'#f59e0b') : (isDarkTheme()?'#ef4444':'#f43f5e');
     const scoreColor = gaugeColor;
 
     const descBlock = item.description

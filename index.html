@@ -10,15 +10,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='35%' cy='30%'><stop offset='0%' stop-color='%23ff8080'/><stop offset='50%' stop-color='%23cc0000' stop-opacity='0.9'/><stop offset='100%' stop-color='%23880000' stop-opacity='0.7'/></radialGradient></defs><circle cx='50' cy='50' r='46' fill='url(%23g)' opacity='0.85'/><circle cx='36' cy='34' r='12' fill='white' opacity='0.3'/></svg>">
+  <link rel="icon" type="image/png" href="favicon.png">
 
   <style>
     :root {
+      --high:     #10b981;
+      --high-dim: rgba(16, 185, 129, 0.15);
+      --med:      #f59e0b;
+      --med-dim:  rgba(245, 158, 11, 0.15);
+      --low:      #f43f5e;
+      --low-dim:  rgba(244, 63, 94, 0.15);
+      --hinge:    0.4;
+      --bg:       #fcfcfa;
+      --surface:  #ffffff;
+      --surface2: #f3f4f6;
+      --border:   rgba(0,0,0,0.08);
+      --text:     #1f2937;
+      --muted:    #6b7280;
+      --accent:   #4f46e5;
+      --accent2:  #7c3aed;
+      --header-bg1: #ffffff;
+      --header-bg2: #f9fafb;
+    }
+    
+    [data-theme="dark"] {
       --high:     #22c55e;
       --high-dim: rgba(34,197,94,0.15);
+      --med:      #eab308;
+      --med-dim:  rgba(234,179,8,0.15);
       --low:      #ef4444;
       --low-dim:  rgba(239,68,68,0.15);
-      --hinge:    0.4;
       --bg:       #0f1117;
       --surface:  #1a1d27;
       --surface2: #22263a;
@@ -27,6 +48,8 @@
       --muted:    #64748b;
       --accent:   #6366f1;
       --accent2:  #8b5cf6;
+      --header-bg1: #1a1d27;
+      --header-bg2: #12151f;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,13 +59,15 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      transition: background 0.4s ease, color 0.4s ease;
     }
 
     /* ── HEADER ─────────────────────────────── */
     header {
-      background: linear-gradient(135deg, #1a1d27 0%, #12151f 100%);
+      background: linear-gradient(135deg, var(--header-bg1) 0%, var(--header-bg2) 100%);
       border-bottom: 1px solid var(--border);
       padding: 28px 32px 24px;
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
     .header-inner {
       max-width: 1500px;
@@ -58,7 +83,7 @@
     header h1 {
       font-size: 1.75rem;
       font-weight: 700;
-      background: linear-gradient(90deg, #a5b4fc, #818cf8, #c4b5fd);
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -148,7 +173,7 @@
       display: none;
     }
     .sub-select.visible { display: inline-block; }
-    .sub-select option { background: #1a1d27; }
+    .sub-select option { background: var(--surface); color: var(--text); }
 
     /* search */
     .search-wrap {
@@ -176,6 +201,25 @@
     }
     #searchBox:focus { border-color: var(--accent); }
 
+    /* theme toggle */
+    .theme-toggle {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 40px; height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
+    [data-theme="dark"] .moon-icon { display: none; }
+    [data-theme="dark"] .sun-icon { display: block; }
+    :root:not([data-theme="dark"]) .moon-icon { display: block; }
+    :root:not([data-theme="dark"]) .sun-icon { display: none; }
+
     /* ── LAYOUT ──────────────────────────────*/
     .layout {
       display: grid;
@@ -192,6 +236,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
     .card-header {
       padding: 16px 20px;
@@ -238,6 +283,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 22px;
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
 
     .panel-label {
@@ -316,9 +362,9 @@
       font-size: 0.72rem;
       font-weight: 600;
     }
-    .zone-badge.desired { background: rgba(34,197,94,0.15); color: #4ade80; }
-    .zone-badge.typical { background: rgba(234,179,8,0.15); color: #facc15; }
-    .zone-badge.negative { background: rgba(239,68,68,0.15); color: #f87171; }
+    .zone-badge.desired { background: var(--high-dim); color: var(--high); }
+    .zone-badge.typical { background: var(--med-dim); color: var(--med); }
+    .zone-badge.negative { background: var(--low-dim); color: var(--low); }
 
     /* placeholder state */
     .panel-placeholder {
@@ -338,6 +384,7 @@
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.7;
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
     .info-card h3 {
       font-size: 0.75rem;
@@ -370,8 +417,14 @@
   <header>
     <div class="header-inner">
       <div class="header-top">
-        <div>
-          <h1>Hattie's Visible Learning</h1>
+        <div style="flex:1">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+             <h1>Hattie's Visible Learning</h1>
+             <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+             </button>
+          </div>
           <p class="subtitle">
             250+ educational influences ranked by effect size (Cohen's <em>d</em>), synthesized from
             over 1,600 meta-analyses by John Hattie. The <strong>hinge point</strong> is d = 0.40 —
@@ -390,10 +443,10 @@
       </div>
 
       <div class="zone-legend">
-        <span class="zone-pill"><span class="zone-dot" style="background:#22c55e"></span>Zone of Desired Effects (d ≥ 0.40)</span>
-        <span class="zone-pill"><span class="zone-dot" style="background:#eab308"></span>Typical Effects (0 – 0.40)</span>
-        <span class="zone-pill"><span class="zone-dot" style="background:#ef4444"></span>Negative Effects (d &lt; 0)</span>
-        <span class="zone-pill"><span class="zone-dot" style="background:#6366f1; border:2px dashed #6366f1; background:transparent"></span>Hinge point = 0.40</span>
+        <span class="zone-pill"><span class="zone-dot" style="background:var(--high)"></span>Zone of Desired Effects (d ≥ 0.40)</span>
+        <span class="zone-pill"><span class="zone-dot" style="background:var(--med)"></span>Typical Effects (0 – 0.40)</span>
+        <span class="zone-pill"><span class="zone-dot" style="background:var(--low)"></span>Negative Effects (d &lt; 0)</span>
+        <span class="zone-pill"><span class="zone-dot" style="background:transparent; border:2px dashed var(--accent)"></span>Hinge point = 0.40</span>
       </div>
 
       <div class="filter-bar" id="filterBar">
@@ -459,20 +512,20 @@
       <div class="info-card">
         <h3>Effect Size Reference</h3>
         <div class="hinge-line">
-          <span class="hinge-dot" style="background:#22c55e"></span>
-          <span><strong style="color:#4ade80">d ≥ 0.40</strong> — Zone of Desired Effects</span>
+          <span class="hinge-dot" style="background:var(--high)"></span>
+          <span><strong style="color:var(--high)">d ≥ 0.40</strong> — Zone of Desired Effects</span>
         </div>
         <div class="hinge-line">
-          <span class="hinge-dot" style="background:#eab308"></span>
-          <span><strong style="color:#facc15">d = 0.20–0.39</strong> — Developmental Effects</span>
+          <span class="hinge-dot" style="background:var(--med)"></span>
+          <span><strong style="color:var(--med)">d = 0.20–0.39</strong> — Developmental Effects</span>
         </div>
         <div class="hinge-line">
-          <span class="hinge-dot" style="background:#64748b"></span>
-          <span><strong style="color:#94a3b8">d = 0–0.19</strong> — Teacher Effects</span>
+          <span class="hinge-dot" style="background:var(--muted)"></span>
+          <span><strong style="color:var(--muted)">d = 0–0.19</strong> — Teacher Effects</span>
         </div>
         <div class="hinge-line">
-          <span class="hinge-dot" style="background:#ef4444"></span>
-          <span><strong style="color:#f87171">d &lt; 0</strong> — Negative Effects</span>
+          <span class="hinge-dot" style="background:var(--low)"></span>
+          <span><strong style="color:var(--low)">d &lt; 0</strong> — Negative Effects</span>
         </div>
         <p style="margin-top:12px; font-size:0.75rem;">
           Source: <em>Visible Learning</em> (Hattie, 2023 update).
