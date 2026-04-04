@@ -1,12 +1,12 @@
 // ── State ──────────────────────────────────────────────────────────────────
-let allData        = [];
-let filteredData   = [];
-let barChartInstance     = null;
+let allData = [];
+let filteredData = [];
+let barChartInstance = null;
 let scatterChartInstance = null;
 let activeCategory = 'All';
-let activeSubCat   = 'All';
-let searchQuery    = '';
-let selectedItem   = null;
+let activeSubCat = 'All';
+let searchQuery = '';
+let selectedItem = null;
 
 // ── Theme helpers ───────────────────────────────────────────────────────────
 function cssVar(name) {
@@ -18,57 +18,43 @@ function isDark() {
 function chartTheme() {
     const dark = isDark();
     return {
-        tooltipBg:     dark ? '#1a1d27'                   : '#ffffff',
-        tooltipBorder: dark ? 'rgba(255,255,255,0.1)'     : 'rgba(0,0,0,0.1)',
-        tooltipText:   dark ? '#e2e8f0'                   : '#1c1917',
-        tickMuted:     dark ? '#64748b'                   : '#78716c',
-        tickText:      dark ? '#94a3b8'                   : '#44403c',
-        gridZero:      dark ? 'rgba(255,255,255,0.08)'    : 'rgba(0,0,0,0.10)',
-        gridLine:      dark ? 'rgba(255,255,255,0.04)'    : 'rgba(0,0,0,0.05)',
-        hinge:               'rgba(99,102,241,0.45)',
+        tooltipBg: dark ? '#1a1d27' : '#ffffff',
+        tooltipBorder: dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+        tooltipText: dark ? '#e2e8f0' : '#1c1917',
+        tickMuted: dark ? '#64748b' : '#78716c',
+        tickText: dark ? '#94a3b8' : '#44403c',
+        gridZero: dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.10)',
+        gridLine: dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)',
+        hinge: 'rgba(99,102,241,0.45)',
     };
 }
 
-// ── Hattie domain palette ───────────────────────────────────────────────────
-// 7 curated, visually distinct colors (OKLCH-inspired, alpha 0.82)
+// ── Hattie domain order & colors ────────────────────────────────────────────
+// Maps each category to a band index on the scatter Y-axis
+const DOMAIN_ORDER = ['Student', 'Home', 'School', 'Curricula', 'Classroom', 'Teacher', 'Teaching'];
+
+// Visually distinct palette per domain
 const DOMAIN_COLORS = {
-    'Student':   'rgba(99,102,241,0.82)',   // indigo
-    'Home':      'rgba(236,72,153,0.82)',   // rose-pink
-    'School':    'rgba(245,158,11,0.82)',   // amber
-    'Curricula': 'rgba(20,184,166,0.82)',   // teal
-    'Classroom': 'rgba(168,85,247,0.82)',   // violet
-    'Teacher':   'rgba(239,68,68,0.82)',    // red
-    'Teaching':  'rgba(34,197,94,0.82)',    // emerald
+    'Student': 'rgba(99,102,241,0.80)',    // indigo
+    'Home': 'rgba(236,72,153,0.80)',    // pink
+    'School': 'rgba(245,158,11,0.80)',    // amber
+    'Curricula': 'rgba(20,184,166,0.80)',    // teal
+    'Classroom': 'rgba(168,85,247,0.80)',    // violet
+    'Teacher': 'rgba(239,68,68,0.80)',     // red
+    'Teaching': 'rgba(34,197,94,0.80)',     // green
 };
 const DOMAIN_BORDER = {
-    'Student':   'rgba(99,102,241,1)',
-    'Home':      'rgba(236,72,153,1)',
-    'School':    'rgba(245,158,11,1)',
+    'Student': 'rgba(99,102,241,1)',
+    'Home': 'rgba(236,72,153,1)',
+    'School': 'rgba(245,158,11,1)',
     'Curricula': 'rgba(20,184,166,1)',
     'Classroom': 'rgba(168,85,247,1)',
-    'Teacher':   'rgba(239,68,68,1)',
-    'Teaching':  'rgba(34,197,94,1)',
+    'Teacher': 'rgba(239,68,68,1)',
+    'Teaching': 'rgba(34,197,94,1)',
 };
 
-function domainColor(category) {
-    return DOMAIN_COLORS[category] || 'rgba(148,163,184,0.75)';
-}
-function domainBorder(category) {
-    return DOMAIN_BORDER[category] || 'rgba(148,163,184,1)';
-}
-
-// ── Nonlinear radius scaling ────────────────────────────────────────────────
-// Maps |effect size| → point radius using a power curve (exponent < 1)
-// so small values still show clearly but large values really pop.
-const MIN_R  = 4;    // minimum radius (px) for ~0 effect
-const MAX_R  = 18;   // maximum radius for ~1.5 effect
-const MAX_D  = 1.5;  // clip ceiling for mapping
-const POWER  = 0.5;  // exponent < 1 → concave up (exaggerates mid-range)
-
-function effectRadius(score) {
-    const mag = Math.min(Math.abs(score), MAX_D);
-    const t   = Math.pow(mag / MAX_D, POWER);
-    return MIN_R + (MAX_R - MIN_R) * t;
+function dotColor(category) {
+    return DOMAIN_COLORS[category] || 'rgba(148,163,184,0.7)';
 }
 
 // ── Boot ───────────────────────────────────────────────────────────────────
@@ -113,8 +99,8 @@ function bindControls() {
 // ── Filtering ──────────────────────────────────────────────────────────────
 function applyFilters() {
     filteredData = allData.filter(d => {
-        const catOk    = activeCategory === 'All' || d.category === activeCategory;
-        const subOk    = activeCategory !== 'Teaching' || activeSubCat === 'All' || d.subcategory === activeSubCat;
+        const catOk = activeCategory === 'All' || d.category === activeCategory;
+        const subOk = activeCategory !== 'Teaching' || activeSubCat === 'All' || d.subcategory === activeSubCat;
         const searchOk = !searchQuery || d.name.toLowerCase().includes(searchQuery);
         return catOk && subOk && searchOk;
     });
@@ -127,6 +113,13 @@ function applyFilters() {
     renderCharts();
 }
 
+// ── Bar color (effect-size based) ──────────────────────────────────────────
+function barColor(score) {
+    if (score >= 0.4) return 'rgba(34,197,94,0.75)';
+    if (score >= 0) return 'rgba(234,179,8,0.65)';
+    return 'rgba(239,68,68,0.75)';
+}
+
 // ── Chart rendering ────────────────────────────────────────────────────────
 function renderCharts() {
     renderScatter();
@@ -136,33 +129,35 @@ function renderCharts() {
 // ── Scatter ─────────────────────────────────────────────────────────────────
 function renderScatter() {
     const canvas = document.getElementById('scatterChart');
-    const ctx    = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d');
     if (scatterChartInstance) scatterChartInstance.destroy();
 
-    // Golden-ratio jitter on Y — deterministic so dots don't jump on re-render
-    const points = filteredData.map((d, i) => ({
-        x: d.score,
-        y: ((i * 137.508) % 10) - 5,   // range ≈ [-5, +5]
-    }));
+    // Which domains are actually present in the current filtered set (preserve DOMAIN_ORDER)
+    const presentDomains = DOMAIN_ORDER.filter(d => filteredData.some(item => item.category === d));
+    const slotOf = Object.fromEntries(presentDomains.map((d, i) => [d, i]));
+    const numSlots = presentDomains.length;
 
-    const radii = filteredData.map(d => effectRadius(d.score));
-    const t     = chartTheme();
+    // Seeded jitter: deterministic so dots don't jump on filter change
+    const JITTER = 0.30;
+    const points = filteredData.map((d, i) => {
+        const slot = slotOf[d.category] ?? 0;
+        const jitter = (((i * 137.508) % 10) / 10 - 0.5) * 2 * JITTER;
+        return { x: d.score, y: slot + jitter };
+    });
+
+    const t = chartTheme();
 
     scatterChartInstance = new Chart(ctx, {
         type: 'bubble',
         data: {
             datasets: [{
                 label: 'Influences',
-                data: filteredData.map((d, i) => ({
-                    x: d.score,
-                    y: points[i].y,
-                    r: radii[i],
-                })),
-                backgroundColor:      filteredData.map(d => domainColor(d.category)),
-                borderColor:          filteredData.map(d => domainBorder(d.category)),
-                borderWidth:          1,
-                hoverBorderColor:     '#fff',
-                hoverBorderWidth:     2,
+                data: points,
+                backgroundColor: filteredData.map(d => dotColor(d.category)),
+                pointRadius: 5.5,
+                hoverRadius: 8,
+                pointHoverBorderColor: '#fff',
+                pointHoverBorderWidth: 1.5
             }]
         },
         options: {
@@ -173,23 +168,38 @@ function renderScatter() {
                 if (elements.length > 0) updatePanel(filteredData[elements[0].index]);
             },
             scales: {
-                y: { display: false },
-                x: {
-                    title: {
-                        display: true,
-                        text: 'Effect Size (d)',
-                        color: t.tickMuted,
-                        font: { size: 11 }
+                y: {
+                    min: -0.55,
+                    max: numSlots - 1 + 0.55,
+                    ticks: {
+                        stepSize: 1,
+                        color: t.tickText,
+                        font: { size: 10, weight: '500' },
+                        callback: val => {
+                            const r = Math.round(val);
+                            return (r >= 0 && r < presentDomains.length) ? presentDomains[r] : '';
+                        }
                     },
                     grid: {
                         color: ctx => {
                             const v = ctx.tick?.value;
+                            if (Number.isInteger(v)) return t.gridLine;
+                            return 'transparent';
+                        }
+                    },
+                    border: { color: 'transparent' }
+                },
+                x: {
+                    title: { display: true, text: 'Effect Size (d)', color: t.tickMuted, font: { size: 11 } },
+                    grid: {
+                        color: ctx => {
+                            const v = ctx.tick?.value;
                             if (v === 0.4) return t.hinge;
-                            if (v === 0)   return t.gridZero;
+                            if (v === 0) return t.gridZero;
                             return t.gridLine;
                         }
                     },
-                    ticks:  { color: t.tickMuted, font: { size: 11 } },
+                    ticks: { color: t.tickMuted, font: { size: 11 } },
                     border: { color: 'transparent' }
                 }
             },
@@ -197,14 +207,14 @@ function renderScatter() {
                 legend: { display: false },
                 tooltip: {
                     backgroundColor: t.tooltipBg,
-                    borderColor:     t.tooltipBorder,
-                    bodyColor:       t.tooltipText,
-                    titleColor:      t.tooltipText,
+                    borderColor: t.tooltipBorder,
+                    bodyColor: t.tooltipText,
+                    titleColor: t.tooltipText,
                     borderWidth: 1,
                     padding: 10,
                     callbacks: {
-                        title: ctx  => filteredData[ctx[0].dataIndex].name,
-                        label: ctx  => {
+                        title: ctx => filteredData[ctx[0].dataIndex].name,
+                        label: ctx => {
                             const item = filteredData[ctx.dataIndex];
                             return `  ${item.category}  ·  d = ${item.score.toFixed(2)}`;
                         }
@@ -218,14 +228,14 @@ function renderScatter() {
 // ── Bar ─────────────────────────────────────────────────────────────────────
 function renderBar() {
     const canvas = document.getElementById('barChart');
-    const ctx    = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d');
     if (barChartInstance) barChartInstance.destroy();
 
     const ROW_H = 28;
-    canvas.width  = canvas.parentElement.clientWidth - 2;
+    canvas.width = canvas.parentElement.clientWidth - 2;
     canvas.height = filteredData.length * ROW_H;
 
-    // Explicit x-min so negative bars don't cause a blank gap at the chart top
+    // Set explicit x-min so negative bars don't cause blank whitespace at top
     const minScore = filteredData.length ? Math.min(...filteredData.map(d => d.score)) : 0;
     const xMin = minScore < 0 ? Math.floor(minScore * 10) / 10 - 0.05 : undefined;
 
@@ -237,11 +247,11 @@ function renderBar() {
             labels: filteredData.map(d => d.name),
             datasets: [{
                 label: 'Effect Size',
-                data:            filteredData.map(d => d.score),
+                data: filteredData.map(d => d.score),
                 backgroundColor: filteredData.map(d => domainColor(d.category)),
-                borderColor:     filteredData.map(d => domainBorder(d.category)),
-                borderWidth:     0,
-                barThickness:    16,
+                borderColor: filteredData.map(d => domainBorder(d.category)),
+                borderWidth: 0,
+                barThickness: 16,
                 maxBarThickness: 18,
             }]
         },
@@ -261,17 +271,17 @@ function renderBar() {
                         color: t.tickText,
                         padding: 4
                     },
-                    grid:   { display: false },
+                    grid: { display: false },
                     border: { color: 'transparent' }
                 },
                 x: {
                     min: xMin,
-                    ticks:  { color: t.tickMuted, font: { size: 10 } },
+                    ticks: { color: t.tickMuted, font: { size: 10 } },
                     grid: {
                         color: ctx => {
                             const v = ctx.tick?.value;
                             if (v === 0.4) return t.hinge;
-                            if (v === 0)   return t.gridZero;
+                            if (v === 0) return t.gridZero;
                             return t.gridLine;
                         }
                     },
@@ -282,8 +292,8 @@ function renderBar() {
                 legend: { display: false },
                 tooltip: {
                     backgroundColor: t.tooltipBg,
-                    borderColor:     t.tooltipBorder,
-                    bodyColor:       t.tooltipText,
+                    borderColor: t.tooltipBorder,
+                    bodyColor: t.tooltipText,
                     borderWidth: 1,
                     callbacks: {
                         label: ctx => {
@@ -300,7 +310,7 @@ function renderBar() {
 // ── Side Panel ─────────────────────────────────────────────────────────────
 function updatePanel(item) {
     selectedItem = item;
-    const hinge    = 0.4;
+    const hinge = 0.4;
     const maxRange = 1.6;
 
     let zone, zoneClass, comparisonText;
@@ -320,9 +330,9 @@ function updatePanel(item) {
         comparisonText = `This factor is associated with <strong>reduced</strong> student achievement. Avoid or mitigate.`;
     }
 
-    const gaugePct   = Math.max(0, Math.min(100, ((item.score + 1) / (maxRange + 1)) * 100));
+    const gaugePct = Math.max(0, Math.min(100, ((item.score + 1) / (maxRange + 1)) * 100));
     const gaugeColor = item.score >= hinge ? '#22c55e' : item.score >= 0 ? '#eab308' : '#ef4444';
-    const dotClr     = domainBorder(item.category);
+    const domainColor = DOMAIN_BORDER[item.category] || '#6366f1';
 
     const descBlock = item.description
         ? `<div class="panel-description visible">${escapeHtml(item.description)}</div>`
@@ -332,7 +342,7 @@ function updatePanel(item) {
         <div class="panel-label">Selected Influence</div>
         <div class="panel-name">${escapeHtml(item.name)}</div>
         <div class="panel-category">
-            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${dotClr};margin-right:5px;vertical-align:middle;flex-shrink:0"></span>
+            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${domainColor};margin-right:5px;vertical-align:middle;flex-shrink:0"></span>
             ${escapeHtml(item.category)} › ${escapeHtml(item.subcategory)}
         </div>
 
@@ -355,10 +365,10 @@ function updatePanel(item) {
 
 function escapeHtml(str) {
     return String(str)
-        .replace(/&/g,  '&amp;')
-        .replace(/</g,  '&lt;')
-        .replace(/>/g,  '&gt;')
-        .replace(/"/g,  '&quot;');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 // ── Go ─────────────────────────────────────────────────────────────────────
