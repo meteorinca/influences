@@ -257,7 +257,10 @@ function renderBar() {
             indexAxis: 'y',
             animation: false,
             layout: {
-                padding: { left: 160, right: 160 }
+                padding: { 
+                    left: window.innerWidth < 600 ? 110 : 160, 
+                    right: window.innerWidth < 600 ? 16 : 40 
+                }
             },
             onClick: (e, elements) => {
                 if (elements.length > 0) updatePanel(filteredData[elements[0].index]);
@@ -333,7 +336,9 @@ function renderBar() {
 
                     // Only draw if we have a valid name and position
                     if (name && !isNaN(yPos)) {
-                        ctx.fillText(name, xPos, yPos);
+                        // Dynamically calc max width to prevent text from exploding off canvas on tiny screens
+                        const maxWidth = isNeg ? (chart.width - xPos - 5) : (xPos - 5);
+                        ctx.fillText(name, xPos, yPos, maxWidth > 20 ? maxWidth : undefined);
                     }
                 });
                 ctx.restore();
