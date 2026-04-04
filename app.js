@@ -18,14 +18,14 @@ function isDark() {
 function chartTheme() {
     const dark = isDark();
     return {
-        tooltipBg:     dark ? '#1a1d27' : '#ffffff',
+        tooltipBg: dark ? '#1a1d27' : '#ffffff',
         tooltipBorder: dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
-        tooltipText:   dark ? '#e2e8f0' : '#1c1917',
-        tickMuted:     dark ? '#64748b' : '#78716c',
-        tickText:      dark ? '#94a3b8' : '#44403c',
-        gridZero:      dark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.30)',
-        gridLine:      dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)',
-        hinge:                'rgba(99,102,241,0.45)',
+        tooltipText: dark ? '#e2e8f0' : '#1c1917',
+        tickMuted: dark ? '#64748b' : '#78716c',
+        tickText: dark ? '#94a3b8' : '#44403c',
+        gridZero: dark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.30)',
+        gridLine: dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)',
+        hinge: 'rgba(99,102,241,0.45)',
     };
 }
 
@@ -35,22 +35,22 @@ const DOMAIN_ORDER = ['Student', 'Home', 'School', 'Curricula', 'Classroom', 'Te
 
 // Visually distinct palette per domain
 const DOMAIN_COLORS = {
-    'Student':   'rgba(99,102,241,0.80)',    // indigo
-    'Home':      'rgba(236,72,153,0.80)',    // pink
-    'School':    'rgba(245,158,11,0.80)',    // amber
+    'Student': 'rgba(99,102,241,0.80)',    // indigo
+    'Home': 'rgba(236,72,153,0.80)',    // pink
+    'School': 'rgba(245,158,11,0.80)',    // amber
     'Curricula': 'rgba(20,184,166,0.80)',    // teal
     'Classroom': 'rgba(168,85,247,0.80)',    // violet
-    'Teacher':   'rgba(239,68,68,0.80)',     // red
-    'Teaching':  'rgba(34,197,94,0.80)',     // green
+    'Teacher': 'rgba(239,68,68,0.80)',     // red
+    'Teaching': 'rgba(34,197,94,0.80)',     // green
 };
 const DOMAIN_BORDER = {
-    'Student':   'rgba(99,102,241,1)',
-    'Home':      'rgba(236,72,153,1)',
-    'School':    'rgba(245,158,11,1)',
+    'Student': 'rgba(99,102,241,1)',
+    'Home': 'rgba(236,72,153,1)',
+    'School': 'rgba(245,158,11,1)',
     'Curricula': 'rgba(20,184,166,1)',
     'Classroom': 'rgba(168,85,247,1)',
-    'Teacher':   'rgba(239,68,68,1)',
-    'Teaching':  'rgba(34,197,94,1)',
+    'Teacher': 'rgba(239,68,68,1)',
+    'Teaching': 'rgba(34,197,94,1)',
 };
 
 function dotColor(category) {
@@ -116,7 +116,7 @@ function applyFilters() {
 // ── Bar color (effect-size based) ──────────────────────────────────────────
 function barColor(score) {
     if (score >= 0.4) return 'rgba(34,197,94,0.75)';
-    if (score >= 0)   return 'rgba(234,179,8,0.65)';
+    if (score >= 0) return 'rgba(234,179,8,0.65)';
     return 'rgba(239,68,68,0.75)';
 }
 
@@ -194,7 +194,7 @@ function renderScatter() {
                         color: ctx => {
                             const v = ctx.tick?.value;
                             if (v === 0.4) return t.hinge;
-                            if (v === 0)   return t.gridZero;
+                            if (v === 0) return t.gridZero;
                             return t.gridLine;
                         }
                     },
@@ -206,9 +206,9 @@ function renderScatter() {
                 legend: { display: false },
                 tooltip: {
                     backgroundColor: t.tooltipBg,
-                    borderColor:     t.tooltipBorder,
-                    bodyColor:       t.tooltipText,
-                    titleColor:      t.tooltipText,
+                    borderColor: t.tooltipBorder,
+                    bodyColor: t.tooltipText,
+                    titleColor: t.tooltipText,
                     borderWidth: 1,
                     callbacks: {
                         title: ctx => filteredData[ctx[0].dataIndex].name,
@@ -229,7 +229,7 @@ function renderBar() {
     if (barChartInstance) barChartInstance.destroy();
 
     const ROW_H = 28;
-    canvas.width  = canvas.parentElement.clientWidth - 2;
+    canvas.width = canvas.parentElement.clientWidth - 2;
     canvas.height = filteredData.length * ROW_H;
 
     // Set explicit x-min so negative bars don't cause blank whitespace at top
@@ -275,7 +275,7 @@ function renderBar() {
                         color: ctx => {
                             const v = ctx.tick?.value;
                             if (v === 0.4) return t.hinge;
-                            if (v === 0)   return t.gridZero;
+                            if (v === 0) return t.gridZero;
                             return t.gridLine;
                         },
                         lineWidth: ctx => (ctx.tick?.value === 0 ? 1.5 : 1)
@@ -287,8 +287,8 @@ function renderBar() {
                 legend: { display: false },
                 tooltip: {
                     backgroundColor: t.tooltipBg,
-                    borderColor:     t.tooltipBorder,
-                    bodyColor:       t.tooltipText,
+                    borderColor: t.tooltipBorder,
+                    bodyColor: t.tooltipText,
                     borderWidth: 1,
                     callbacks: {
                         label: ctx => {
@@ -302,26 +302,35 @@ function renderBar() {
         plugins: [{
             id: 'barLabels',
             afterDraw(chart) {
-                const { ctx, scales: { x, y } } = chart;
+                const { ctx, chartArea, scales: { x, y } } = chart;
+                const t = chartTheme();
+
                 ctx.save();
+                // Ensure font is applied every render
                 ctx.font = '500 11px "DM Sans", sans-serif';
                 ctx.textBaseline = 'middle';
+
                 const zeroX = x.getPixelForValue(0);
 
                 chart.data.datasets[0].data.forEach((val, i) => {
                     const name = chart.data.labels[i];
                     const yPos = y.getPixelForIndex(i);
+                    if (yPos < chartArea.top || yPos > chartArea.bottom) return; // Don't draw if off-screen
+
                     const isNeg = val < 0;
+                    const padding = 10;
 
+                    // Change: Align to the zero line clearly
                     ctx.textAlign = isNeg ? 'left' : 'right';
-                    ctx.fillStyle = t.tickText;
+                    ctx.fillStyle = t.tickText || (isDark() ? '#fff' : '#000'); // Fallback color
 
-                    const padding = 8;
+                    // This draws the text labels next to the center axis
                     ctx.fillText(name, zeroX + (isNeg ? padding : -padding), yPos);
                 });
                 ctx.restore();
             }
         }]
+
     });
 }
 
@@ -349,7 +358,7 @@ function updatePanel(item) {
     }
 
     const gaugePct = Math.max(0, Math.min(100, ((item.score + 1) / (maxRange + 1)) * 100));
-    const gaugeColor  = item.score >= hinge ? '#22c55e' : item.score >= 0 ? '#eab308' : '#ef4444';
+    const gaugeColor = item.score >= hinge ? '#22c55e' : item.score >= 0 ? '#eab308' : '#ef4444';
     const domainColor = DOMAIN_BORDER[item.category] || '#6366f1';
 
     const descBlock = item.description
