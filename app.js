@@ -302,34 +302,36 @@ function renderBar() {
         plugins: [{
             id: 'barLabels',
             afterDraw(chart) {
-                const { ctx, scales: { x, y } } = chart;
+                const { ctx, scales: { x } } = chart;
                 const t = chartTheme();
 
                 ctx.save();
-                // 1. Use a standard font for testing to ensure it's not a loading issue
-                ctx.font = '500 11px sans-serif';
+                ctx.font = '500 11px "DM Sans", sans-serif';
                 ctx.textBaseline = 'middle';
 
-                // 2. Get the exact pixel of the '0' vertical line
+                // Get the exact pixel of the '0' vertical line
                 const zeroX = x.getPixelForValue(0);
+                
+                // Use DatasetMeta to get exact bounding boxes and positions of the drawn bars
+                const meta = chart.getDatasetMeta(0);
 
                 chart.data.datasets[0].data.forEach((val, i) => {
                     const name = chart.data.labels[i];
-                    const yPos = y.getPixelForIndex(i);
+                    const yPos = meta.data[i].y; // Exact vertical center of the bar
 
-                    // 3. Logic Flip: 
+                    // Logic Flip: 
                     // If Positive: Align RIGHT (text ends at ZeroX - padding)
                     // If Negative: Align LEFT (text starts at ZeroX + padding)
                     const isNeg = val < 0;
                     ctx.textAlign = isNeg ? 'left' : 'right';
 
-                    // 4. Force a visible color (fallback to Black/White if theme fails)
+                    // Force a visible color
                     ctx.fillStyle = t.tickText || (isDark() ? '#ffffff' : '#000000');
 
                     const padding = 10;
                     const xPos = isNeg ? (zeroX + padding) : (zeroX - padding);
 
-                    // 5. Only draw if we have a valid name and position
+                    // Only draw if we have a valid name and position
                     if (name && !isNaN(yPos)) {
                         ctx.fillText(name, xPos, yPos);
                     }
