@@ -302,30 +302,37 @@ function renderBar() {
         plugins: [{
             id: 'barLabels',
             afterDraw(chart) {
-                const { ctx, chartArea, scales: { x, y } } = chart;
+                const { ctx, scales: { x, y } } = chart;
                 const t = chartTheme();
 
                 ctx.save();
-                // Ensure font is applied every render
-                ctx.font = '500 11px "DM Sans", sans-serif';
+                // 1. Use a standard font for testing to ensure it's not a loading issue
+                ctx.font = '500 11px sans-serif';
                 ctx.textBaseline = 'middle';
 
+                // 2. Get the exact pixel of the '0' vertical line
                 const zeroX = x.getPixelForValue(0);
 
                 chart.data.datasets[0].data.forEach((val, i) => {
                     const name = chart.data.labels[i];
                     const yPos = y.getPixelForIndex(i);
-                    if (yPos < chartArea.top || yPos > chartArea.bottom) return; // Don't draw if off-screen
 
+                    // 3. Logic Flip: 
+                    // If Positive: Align RIGHT (text ends at ZeroX - padding)
+                    // If Negative: Align LEFT (text starts at ZeroX + padding)
                     const isNeg = val < 0;
-                    const padding = 10;
-
-                    // Change: Align to the zero line clearly
                     ctx.textAlign = isNeg ? 'left' : 'right';
-                    ctx.fillStyle = t.tickText || (isDark() ? '#fff' : '#000'); // Fallback color
 
-                    // This draws the text labels next to the center axis
-                    ctx.fillText(name, zeroX + (isNeg ? padding : -padding), yPos);
+                    // 4. Force a visible color (fallback to Black/White if theme fails)
+                    ctx.fillStyle = t.tickText || (isDark() ? '#ffffff' : '#000000');
+
+                    const padding = 10;
+                    const xPos = isNeg ? (zeroX + padding) : (zeroX - padding);
+
+                    // 5. Only draw if we have a valid name and position
+                    if (name && !isNaN(yPos)) {
+                        ctx.fillText(name, xPos, yPos);
+                    }
                 });
                 ctx.restore();
             }
