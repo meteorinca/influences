@@ -11,10 +11,10 @@
     "score": 1.33,
     "category": "Student",
     "subcategory": "Prior knowledge and background",
-    "description": "Similar to expectations; students are remarkably accurate at knowing their own level of achievement, which can be leveraged for goal setting."
+    "description": "Students’ OWN judgments about their learning—like predicting their performance, setting goals, and tracking progress—which STRONGLY predict and boost future achievement by making them more aware, motivated, and responsible for their own growth. When students gauge where they stand and what they need to improve, they tend to learn more deeply and perform better over time."
   },
   {
-    "name": "Piagetian Programs",
+    "name": "Developmentally Paced Programs (Piagetian Programs)",
     "score": 1.28,
     "category": "Student",
     "subcategory": "Prior knowledge and background",
@@ -293,7 +293,6 @@
     "subcategory": "Physical influences",
     "description": ""
   },
-
   {
     "name": "Conceptual Change Programs",
     "score": 0.99,
@@ -532,7 +531,6 @@
     "subcategory": "Reading, writing and the arts",
     "description": ""
   },
-
   {
     "name": "Collective Teacher Efficacy",
     "score": 1.57,
@@ -687,7 +685,6 @@
     "subcategory": "Other school factors",
     "description": ""
   },
-
   {
     "name": "Parental Involvement",
     "score": 0.50,
@@ -807,7 +804,6 @@
     "subcategory": "Home environment",
     "description": "Moving schools frequently disrupts the 'social capital' of a student and leads to gaps in curriculum coverage."
   },
-
   {
     "name": "Positive Peer Influences",
     "score": 0.53,
@@ -955,7 +951,6 @@
     "subcategory": "Classroom composition effects",
     "description": "Holding a student back a year is one of the few interventions with a consistently negative impact on achievement and social-emotional well-being."
   },
-
   {
     "name": "Teacher Clarity",
     "score": 0.75,
@@ -1061,7 +1056,6 @@
     "subcategory": "Teacher attributes",
     "description": ""
   },
-
   {
     "name": "Transfer Strategies",
     "score": 0.86,
