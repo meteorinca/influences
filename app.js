@@ -29,6 +29,34 @@ function chartTheme() {
     };
 }
 
+// ── Hattie domain order & colors ────────────────────────────────────────────
+// Maps each category to a band index on the scatter Y-axis
+const DOMAIN_ORDER = ['Student', 'Home', 'School', 'Curricula', 'Classroom', 'Teacher', 'Teaching'];
+
+// Visually distinct palette per domain
+const DOMAIN_COLORS = {
+    'Student':   'rgba(99,102,241,0.80)',    // indigo
+    'Home':      'rgba(236,72,153,0.80)',    // pink
+    'School':    'rgba(245,158,11,0.80)',    // amber
+    'Curricula': 'rgba(20,184,166,0.80)',    // teal
+    'Classroom': 'rgba(168,85,247,0.80)',    // violet
+    'Teacher':   'rgba(239,68,68,0.80)',     // red
+    'Teaching':  'rgba(34,197,94,0.80)',     // green
+};
+const DOMAIN_BORDER = {
+    'Student':   'rgba(99,102,241,1)',
+    'Home':      'rgba(236,72,153,1)',
+    'School':    'rgba(245,158,11,1)',
+    'Curricula': 'rgba(20,184,166,1)',
+    'Classroom': 'rgba(168,85,247,1)',
+    'Teacher':   'rgba(239,68,68,1)',
+    'Teaching':  'rgba(34,197,94,1)',
+};
+
+function dotColor(category) {
+    return DOMAIN_COLORS[category] || 'rgba(148,163,184,0.7)';
+}
+
 // ── Boot ───────────────────────────────────────────────────────────────────
 async function init() {
     const res = await fetch('influences.json');
@@ -39,14 +67,12 @@ async function init() {
 
 // ── Controls ───────────────────────────────────────────────────────────────
 function bindControls() {
-    // category filter buttons
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             activeCategory = btn.dataset.cat;
 
-            // show/hide Teaching subcategory dropdown
             const subSel = document.getElementById('teachingSubCat');
             if (activeCategory === 'Teaching') {
                 subSel.classList.add('visible');
@@ -59,13 +85,11 @@ function bindControls() {
         });
     });
 
-    // teaching sub-category dropdown
     document.getElementById('teachingSubCat').addEventListener('change', e => {
         activeSubCat = e.target.value;
         applyFilters();
     });
 
-    // search
     document.getElementById('searchBox').addEventListener('input', e => {
         searchQuery = e.target.value.toLowerCase().trim();
         applyFilters();
@@ -81,7 +105,6 @@ function applyFilters() {
         return catOk && subOk && searchOk;
     });
 
-    // sort by score descending
     filteredData.sort((a, b) => b.score - a.score);
 
     document.getElementById('countBadge').textContent =
@@ -90,16 +113,11 @@ function applyFilters() {
     renderCharts();
 }
 
-// ── Color helpers ──────────────────────────────────────────────────────────
+// ── Bar color (effect-size based) ──────────────────────────────────────────
 function barColor(score) {
-    if (score >= 0.4)  return 'rgba(34,197,94,0.75)';
-    if (score >= 0)    return 'rgba(234,179,8,0.65)';
+    if (score >= 0.4) return 'rgba(34,197,94,0.75)';
+    if (score >= 0)   return 'rgba(234,179,8,0.65)';
     return 'rgba(239,68,68,0.75)';
-}
-function dotColor(score) {
-    if (score >= 0.4)  return 'rgba(34,197,94,0.7)';
-    if (score >= 0)    return 'rgba(234,179,8,0.6)';
-    return 'rgba(239,68,68,0.7)';
 }
 
 // ── Chart rendering ────────────────────────────────────────────────────────
@@ -111,14 +129,22 @@ function renderCharts() {
 function renderScatter() {
     const canvas = document.getElementById('scatterChart');
     const ctx = canvas.getContext('2d');
-
     if (scatterChartInstance) scatterChartInstance.destroy();
 
-    // Deterministic jitter so dots don't jump on re-render
-    const points = filteredData.map((d, i) => ({
-        x: d.score,
-        y: ((i * 137.508) % 10) - 5   // golden-ratio jitter, stable
-    }));
+    // Which domains are actually present in the current filtered set (preserve DOMAIN_ORDER)
+    const presentDomains = DOMAIN_ORDER.filter(d => filteredData.some(item => item.category === d));
+    const slotOf = Object.fromEntries(presentDomains.map((d, i) => [d, i]));
+    const numSlots = presentDomains.length;
+
+    // Seeded jitter: deterministic so dots don't jump on filter change
+    const JITTER = 0.30;
+    const points = filteredData.map((d, i) => {
+        const slot = slotOf[d.category] ?? 0;
+        const jitter = (((i * 137.508) % 10) / 10 - 0.5) * 2 * JITTER;
+        return { x: d.score, y: slot + jitter };
+    });
+
+    const t = chartTheme();
 
     scatterChartInstance = new Chart(ctx, {
         type: 'scatter',
@@ -126,9 +152,9 @@ function renderScatter() {
             datasets: [{
                 label: 'Influences',
                 data: points,
-                backgroundColor: filteredData.map(d => dotColor(d.score)),
-                pointRadius: 6,
-                hoverRadius: 9,
+                backgroundColor: filteredData.map(d => dotColor(d.category)),
+                pointRadius: 5.5,
+                hoverRadius: 8,
                 pointHoverBorderColor: '#fff',
                 pointHoverBorderWidth: 1.5
             }]
@@ -138,38 +164,57 @@ function renderScatter() {
             maintainAspectRatio: false,
             animation: { duration: 300 },
             onClick: (e, elements) => {
-                if (elements.length > 0) {
-                    updatePanel(filteredData[elements[0].index]);
-                }
+                if (elements.length > 0) updatePanel(filteredData[elements[0].index]);
             },
             scales: {
-                y: { display: false },
-                x: {
-                    title: { display: true, text: 'Effect Size (d)', color: chartTheme().tickMuted, font: { size: 11 } },
+                y: {
+                    min: -0.55,
+                    max: numSlots - 1 + 0.55,
+                    ticks: {
+                        stepSize: 1,
+                        color: t.tickText,
+                        font: { size: 10, weight: '500' },
+                        callback: val => {
+                            const r = Math.round(val);
+                            return (r >= 0 && r < presentDomains.length) ? presentDomains[r] : '';
+                        }
+                    },
                     grid: {
                         color: ctx => {
                             const v = ctx.tick?.value;
-                            const t = chartTheme();
+                            if (Number.isInteger(v)) return t.gridLine;
+                            return 'transparent';
+                        }
+                    },
+                    border: { color: 'transparent' }
+                },
+                x: {
+                    title: { display: true, text: 'Effect Size (d)', color: t.tickMuted, font: { size: 11 } },
+                    grid: {
+                        color: ctx => {
+                            const v = ctx.tick?.value;
                             if (v === 0.4) return t.hinge;
                             if (v === 0)   return t.gridZero;
                             return t.gridLine;
                         }
                     },
-                    ticks: { color: chartTheme().tickMuted, font: { size: 11 } },
+                    ticks: { color: t.tickMuted, font: { size: 11 } },
                     border: { color: 'transparent' }
                 }
             },
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: chartTheme().tooltipBg,
-                    borderColor: chartTheme().tooltipBorder,
-                    bodyColor: chartTheme().tooltipText,
+                    backgroundColor: t.tooltipBg,
+                    borderColor:     t.tooltipBorder,
+                    bodyColor:       t.tooltipText,
+                    titleColor:      t.tooltipText,
                     borderWidth: 1,
                     callbacks: {
+                        title: ctx => filteredData[ctx[0].dataIndex].name,
                         label: ctx => {
                             const item = filteredData[ctx.dataIndex];
-                            return `  ${item.name}  →  d = ${item.score.toFixed(2)}`;
+                            return `  ${item.category}  ·  d = ${item.score.toFixed(2)}`;
                         }
                     }
                 }
@@ -181,12 +226,17 @@ function renderScatter() {
 function renderBar() {
     const canvas = document.getElementById('barChart');
     const ctx = canvas.getContext('2d');
-
     if (barChartInstance) barChartInstance.destroy();
 
     const ROW_H = 28;
     canvas.width  = canvas.parentElement.clientWidth - 2;
     canvas.height = filteredData.length * ROW_H;
+
+    // Set explicit x-min so negative bars don't cause blank whitespace at top
+    const minScore = filteredData.length ? Math.min(...filteredData.map(d => d.score)) : 0;
+    const xMin = minScore < 0 ? Math.floor(minScore * 10) / 10 - 0.05 : undefined;
+
+    const t = chartTheme();
 
     barChartInstance = new Chart(ctx, {
         type: 'bar',
@@ -207,27 +257,25 @@ function renderBar() {
             indexAxis: 'y',
             animation: false,
             onClick: (e, elements) => {
-                if (elements.length > 0) {
-                    updatePanel(filteredData[elements[0].index]);
-                }
+                if (elements.length > 0) updatePanel(filteredData[elements[0].index]);
             },
             scales: {
                 y: {
                     ticks: {
                         autoSkip: false,
                         font: { size: 11 },
-                        color: chartTheme().tickText,
+                        color: t.tickText,
                         padding: 4
                     },
                     grid: { display: false },
                     border: { color: 'transparent' }
                 },
                 x: {
-                    ticks: { color: chartTheme().tickMuted, font: { size: 10 } },
+                    min: xMin,
+                    ticks: { color: t.tickMuted, font: { size: 10 } },
                     grid: {
                         color: ctx => {
                             const v = ctx.tick?.value;
-                            const t = chartTheme();
                             if (v === 0.4) return t.hinge;
                             if (v === 0)   return t.gridZero;
                             return t.gridLine;
@@ -239,9 +287,9 @@ function renderBar() {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: chartTheme().tooltipBg,
-                    borderColor: chartTheme().tooltipBorder,
-                    bodyColor: chartTheme().tooltipText,
+                    backgroundColor: t.tooltipBg,
+                    borderColor:     t.tooltipBorder,
+                    bodyColor:       t.tooltipText,
                     borderWidth: 1,
                     callbacks: {
                         label: ctx => {
@@ -259,7 +307,7 @@ function renderBar() {
 function updatePanel(item) {
     selectedItem = item;
     const hinge = 0.4;
-    const maxRange = 1.6; // for gauge width calc
+    const maxRange = 1.6;
 
     let zone, zoneClass, comparisonText;
     if (item.score >= hinge) {
@@ -278,10 +326,9 @@ function updatePanel(item) {
         comparisonText = `This factor is associated with <strong>reduced</strong> student achievement. Avoid or mitigate.`;
     }
 
-    // Gauge fill: 0% at d=-1, 100% at d=1.6, hinge at 43%
     const gaugePct = Math.max(0, Math.min(100, ((item.score + 1) / (maxRange + 1)) * 100));
-    const gaugeColor = item.score >= hinge ? '#22c55e' : item.score >= 0 ? '#eab308' : '#ef4444';
-    const scoreColor = gaugeColor;
+    const gaugeColor  = item.score >= hinge ? '#22c55e' : item.score >= 0 ? '#eab308' : '#ef4444';
+    const domainColor = DOMAIN_BORDER[item.category] || '#6366f1';
 
     const descBlock = item.description
         ? `<div class="panel-description visible">${escapeHtml(item.description)}</div>`
@@ -290,11 +337,14 @@ function updatePanel(item) {
     document.getElementById('panelContent').innerHTML = `
         <div class="panel-label">Selected Influence</div>
         <div class="panel-name">${escapeHtml(item.name)}</div>
-        <div class="panel-category">${escapeHtml(item.category)} › ${escapeHtml(item.subcategory)}</div>
+        <div class="panel-category">
+            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${domainColor};margin-right:5px;vertical-align:middle;flex-shrink:0"></span>
+            ${escapeHtml(item.category)} › ${escapeHtml(item.subcategory)}
+        </div>
 
         <div class="panel-label">Effect Size (Cohen's d)</div>
         <div class="score-row">
-            <div class="score-big" style="color:${scoreColor}">${item.score.toFixed(2)}</div>
+            <div class="score-big" style="color:${gaugeColor}">${item.score.toFixed(2)}</div>
             <div class="score-label">Cohen's d<br><span style="font-size:0.7rem;opacity:.6">hinge = 0.40</span></div>
         </div>
 
@@ -311,10 +361,10 @@ function updatePanel(item) {
 
 function escapeHtml(str) {
     return String(str)
-        .replace(/&/g,'&amp;')
-        .replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;')
-        .replace(/"/g,'&quot;');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 // ── Go ─────────────────────────────────────────────────────────────────────
@@ -323,7 +373,6 @@ init();
 // Re-render charts when theme changes so colors update immediately
 document.addEventListener('click', e => {
     if (e.target.closest('#themeToggle')) {
-        // Wait one frame for CSS variables to update
         requestAnimationFrame(() => renderCharts());
     }
 });

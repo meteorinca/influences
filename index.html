@@ -340,8 +340,32 @@
     /* scatter */
     .scatter-wrap {
       padding: 16px 20px;
-      height: 240px;
+      height: 260px;
       position: relative;
+    }
+
+    /* domain legend pills inside scatter card */
+    .domain-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 8px 20px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .domain-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .domain-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
     /* bar list */
@@ -647,7 +671,16 @@
     <div class="main-col">
       <!-- Scatter -->
       <div class="card" style="margin-bottom:16px">
-        <div class="card-header">Influences — Scatter Plot</div>
+        <div class="card-header">Influences — Effect Size by Domain</div>
+        <div class="domain-legend" id="domainLegend">
+          <span class="domain-pill"><span class="domain-dot" style="background:rgba(99,102,241,1)"></span>Student</span>
+          <span class="domain-pill"><span class="domain-dot" style="background:rgba(236,72,153,1)"></span>Home</span>
+          <span class="domain-pill"><span class="domain-dot" style="background:rgba(245,158,11,1)"></span>School</span>
+          <span class="domain-pill"><span class="domain-dot" style="background:rgba(20,184,166,1)"></span>Curricula</span>
+          <span class="domain-pill"><span class="domain-dot" style="background:rgba(168,85,247,1)"></span>Classroom</span>
+          <span class="domain-pill"><span class="domain-dot" style="background:rgba(239,68,68,1)"></span>Teacher</span>
+          <span class="domain-pill"><span class="domain-dot" style="background:rgba(34,197,94,1)"></span>Teaching</span>
+        </div>
         <div class="scatter-wrap">
           <canvas id="scatterChart"></canvas>
         </div>
