@@ -287,11 +287,11 @@
     "description": ""
   },
   {
-    "name": "Jigsaw Method",
+    "name": "Learning by Teaching (Jigsaw Method)",
     "score": 1.20,
     "category": "Curricula",
     "subcategory": "Other curricula programs",
-    "description": ""
+    "description": "Jigsaw is a cooperative learning structure where each student becomes an expert on one part of a topic and then teaches that part to their home group. Everyone depends on everyone else to learn the full picture. The method reduces status differences because each student holds a unique piece. The catch is that jigsaw fails when experts simply read their notes aloud without teaching or when groups rush through presentations without asking questions. The deeper lesson is to teach students how to teach. Give them sentence stems for explaining, questioning, and checking understanding. Also rotate who becomes the expert on which topic so no student is always assigned the easiest or hardest piece. When done with explicit training, jigsaw builds academic press and peer accountability. It also reduces anxiety because students master a smaller chunk before sharing it."
   },
   {
     "name": "Comprehensive Instructional Programs for Teachers",
@@ -956,7 +956,7 @@
     "score": 1.29,
     "category": "Teacher",
     "subcategory": "Teacher attributes",
-    "description": ""
+    "description": "Teachers constantly judge how well each student will perform based on prior work, class participation, and informal observations. These estimates strongly predict future student outcomes because expectations shape behavior. A teacher who expects a student to struggle offers less challenge and more hints. A teacher who expects success pushes harder and waits longer for answers. The catch is that estimates can become self fulfilling prophecies in the wrong direction. Low estimates produce low effort from the teacher, which produces low results from the student, which confirms the original low estimate. The deeper lesson is to regularly audit your own estimates for bias. Use anonymous work samples and blind grading. Assume every student can grow, then act on that assumption. Teacher estimates are powerful only when they are accurate and optimistic."
   },
   {
     "name": "Teacher Expectations",
@@ -1124,14 +1124,14 @@
     "score": 1.29,
     "category": "Teaching",
     "subcategory": "TEACHING: Focus on teaching/instructional strategies",
-    "description": ""
+    "description": "Cognitive task analysis is a method for uncovering the hidden steps that experts use when solving problems. Experts often skip or automate key mental moves because they no longer notice them. This creates a knowledge telling gap where teachers explain surface steps but students miss the internal decision rules. For example, a math tutor may say factor the equation without explaining how they decided which factoring method to try first. The catch is that without cognitive task analysis, struggling students never learn the expert's invisible reasoning. The deeper lesson is to interview experts, record their thinking aloud, and identify the small conditional choices that separate novices from experts. Then teach those choices explicitly. This closes the gap between knowing a procedure and knowing when and why to use it."
   },
   {
     "name": "Response to Intervention",
     "score": 1.29,
     "category": "Teaching",
     "subcategory": "TEACHING: Focus on teaching/instructional strategies",
-    "description": ""
+    "description": "Response to intervention is a multi tiered system where all students receive high quality instruction (Tier 1), some receive targeted small group support (Tier 2), and a few receive intensive individual interventions (Tier 3). Progress is measured frequently, and students move between tiers based on data, not labels. The catch is that many schools implement RtI as a compliance checklist rather than a dynamic problem solving process. They wait for students to fail before providing support, or they keep students in Tier 3 forever without re integrating them. The deeper lesson is that RtI works when it is responsive. Use brief weekly assessments to decide what each student needs right now. The goal is to intervene early and fade support as soon as possible. When done well, RtI prevents learning gaps from becoming learning disabilities."
   },
   {
     "name": "Scaffolding",
