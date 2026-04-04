@@ -23,7 +23,7 @@ function chartTheme() {
         tooltipText:   dark ? '#e2e8f0' : '#1c1917',
         tickMuted:     dark ? '#64748b' : '#78716c',
         tickText:      dark ? '#94a3b8' : '#44403c',
-        gridZero:      dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.10)',
+        gridZero:      dark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.30)',
         gridLine:      dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)',
         hinge:                'rgba(99,102,241,0.45)',
     };
@@ -256,17 +256,15 @@ function renderBar() {
             maintainAspectRatio: false,
             indexAxis: 'y',
             animation: false,
+            layout: {
+                padding: { left: 160, right: 160 }
+            },
             onClick: (e, elements) => {
                 if (elements.length > 0) updatePanel(filteredData[elements[0].index]);
             },
             scales: {
                 y: {
-                    ticks: {
-                        autoSkip: false,
-                        font: { size: 11 },
-                        color: t.tickText,
-                        padding: 4
-                    },
+                    ticks: { display: false },
                     grid: { display: false },
                     border: { color: 'transparent' }
                 },
@@ -279,7 +277,8 @@ function renderBar() {
                             if (v === 0.4) return t.hinge;
                             if (v === 0)   return t.gridZero;
                             return t.gridLine;
-                        }
+                        },
+                        lineWidth: ctx => (ctx.tick?.value === 0 ? 1.5 : 1)
                     },
                     border: { color: 'transparent' }
                 }
@@ -299,7 +298,30 @@ function renderBar() {
                     }
                 }
             }
-        }
+        },
+        plugins: [{
+            id: 'barLabels',
+            afterDraw(chart) {
+                const { ctx, scales: { x, y } } = chart;
+                ctx.save();
+                ctx.font = '500 11px "DM Sans", sans-serif';
+                ctx.textBaseline = 'middle';
+                const zeroX = x.getPixelForValue(0);
+
+                chart.data.datasets[0].data.forEach((val, i) => {
+                    const name = chart.data.labels[i];
+                    const yPos = y.getPixelForIndex(i);
+                    const isNeg = val < 0;
+
+                    ctx.textAlign = isNeg ? 'left' : 'right';
+                    ctx.fillStyle = t.tickText;
+
+                    const padding = 8;
+                    ctx.fillText(name, zeroX + (isNeg ? padding : -padding), yPos);
+                });
+                ctx.restore();
+            }
+        }]
     });
 }
 
